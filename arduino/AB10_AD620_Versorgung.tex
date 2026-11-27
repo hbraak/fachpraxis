@@ -71,7 +71,7 @@
 \midrule
 AD620 (DIP-8) & $\square$ & 2 Netzgeräte \SI{0}{V}--\SI{12}{V} \textbf{DC} & $\square$ \\
 Steckbrett & $\square$ & 2 Digitalmultimeter & $\square$ \\
-Potentiometer \SI{470}{\ohm}, \textbf{linear} & $\square$ & Widerstände: 2$\times$\SI{22}{k\ohm}, 2$\times$\SI{1}{k\ohm} & $\square$ \\
+Potentiometer \SI{10}{k\ohm}, \textbf{linear} & $\square$ & Widerstände: 2$\times$\SI{470}{k\ohm}, 2$\times$\SI{1}{k\ohm}, 2$\times$\SI{22}{k\ohm} & $\square$ \\
 Datenblatt AD620 (Ausdruck) & $\square$ & Steckbrücken / Kabel & $\square$ \\
 \bottomrule
 \end{tabular}
@@ -130,11 +130,11 @@ Rechts der AD620.
 \begin{tikzpicture}[scale=1.0, thick, font=\footnotesize]
 % ============ Signalquelle ============
 \draw (0,4.3) node[anchor=south] {$V_+$} -- (0,4.0);
-\draw (0,4.0) to[R=\SI{22}{k\ohm}] (0,2.6);
+\draw (0,4.0) to[R=\SI{470}{k\ohm}] (0,2.6);
 \draw (0,2.6) -- (0,2.55) node[anchor=east, xshift=-1mm, yshift=1mm] {A};
-\draw (0,2.55) to[R, l_=\SI{470}{\ohm}] (0,1.25);
+\draw (0,2.55) to[R, l_=\SI{10}{k\ohm}] (0,1.25);
 \draw (0,1.25) -- (0,1.0) node[anchor=east, xshift=-1mm, yshift=1mm] {B};
-\draw (0,1.0) to[R=\SI{22}{k\ohm}] (0,-0.4);
+\draw (0,1.0) to[R=\SI{470}{k\ohm}] (0,-0.4);
 \draw (0,-0.4) -- (0,-0.8) node[anchor=north] {$V_-$};
 % Schleifer
 \draw[-{Latex[length=1.8mm]}] (1.25,2.1) -- (0.17,2.1);
@@ -224,7 +224,7 @@ Eingangssignal jetzt gegenüber Masse liegt.
 \begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
 \item Messt zuerst (noch ohne $U_\text{out}$ zu interpretieren) die Spannung am Punkt B gegen
 Masse. Liegt sie im Eingangs-Gleichtaktbereich aus Aufgabe 2? Begründet, warum der Teiler aus
-den beiden \SI{22}{k\ohm}-Widerständen das von allein erledigt.
+den beiden \SI{470}{k\ohm}-Widerständen das von allein erledigt.
 
 \item \texttt{REF} bleibt zunächst an Masse. Nehmt die Messreihe aus Aufgabe 4 erneut auf,
 jetzt auch mit \textbf{getauschten} Eingängen. Welcher Teil der Kennlinie aus Aufgabe 5 ist
