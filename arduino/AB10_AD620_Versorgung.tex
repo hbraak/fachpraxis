@@ -1,0 +1,278 @@
+\documentclass[a4paper,12pt]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[european,straightvoltages]{circuitikz}
+\usepackage{xcolor}
+\usepackage{scrlayer-scrpage}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\sisetup{locale=DE, per-mode=fraction, output-decimal-marker={,}}
+\geometry{a4paper, left=2cm, right=2cm, top=2.1cm, bottom=2.4cm, footskip=0.9cm}
+
+\ohead{BRAK}
+\chead{Fachpraxis}
+\ihead{12NP}
+\cfoot*{\thepage}
+
+\ctikzset{european}
+\ctikzset{resistors/scale=0.85, bipoles/length=1.0cm}
+
+\RedeclareSectionCommand[beforeskip=-1.2ex, afterskip=0.5ex]{subsection}
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\parskip}{0.12em}
+\renewcommand{\arraystretch}{1.3}
+\linespread{0.97}
+
+\begin{document}
+
+\begin{center}
+{\Large\textbf{Arbeitsblatt 10: Bipolar oder unipolar?}}\\[4pt]
+\normalsize Der Instrumentenverstärker AD620 und die Grenzen seiner Versorgung\\[2pt]
+27.\,November\,2026
+\end{center}
+
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\begin{center}
+\noindent
+\begin{minipage}[c]{2.4cm}
+\qrcode[height=2.1cm]{https://hbraak.github.io/fachpraxis/arduino/lsg10.html}
+\end{minipage}%
+\hspace{8pt}%
+\begin{minipage}[c]{12.2cm}
+\small\textbf{Lösungen \& Erklärungen} zu allen Aufgaben:\\
+\texttt{hbraak.github.io/fachpraxis/arduino/lsg10.html}\\[2pt]
+\emph{Erst selbst versuchen -- die Seite hilft beim Nachvollziehen, nicht beim Abschreiben.}
+\end{minipage}
+\end{center}
+
+\subsection*{Material -- bitte zuerst abhaken}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.4cm} c >{\raggedright\arraybackslash}p{5.4cm} c}
+\toprule
+\textbf{Bauteil} & \textbf{vorh.} & \textbf{Bauteil} & \textbf{vorh.} \\
+\midrule
+AD620 (DIP-8) & $\square$ & 2 Netzgeräte \SI{0}{V}--\SI{12}{V} \textbf{DC} & $\square$ \\
+Steckbrett & $\square$ & 2 Digitalmultimeter & $\square$ \\
+Potentiometer \SI{470}{\ohm}, \textbf{linear} & $\square$ & Widerstände: 2$\times$\SI{22}{k\ohm}, 2$\times$\SI{1}{k\ohm} & $\square$ \\
+Datenblatt AD620 (Ausdruck) & $\square$ & Steckbrücken / Kabel & $\square$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small Teil 1 läuft \textbf{ohne jedes Bauteil} -- nur mit dem Datenblatt.}
+
+\subsection*{Die Leitfrage}
+
+Euer Sensorsignal ist winzig: wenige Millivolt. Der Instrumentenverstärker macht daraus ein
+brauchbares Signal. Aber er kann am Ausgang nur Spannungen erzeugen, die seine
+\textbf{Versorgung} ihm überhaupt erlaubt -- und er kann am Eingang nur Spannungen verarbeiten,
+die in einem bestimmten Fenster liegen. Zwei Versorgungen stehen zur Wahl:
+\textbf{bipolar} (\SI{+5}{V} \emph{und} \SI{-5}{V} gegen Masse) oder \textbf{unipolar}
+(nur \SI{5}{V} gegen Masse). Was gewinnt man, was verliert man?
+
+\subsection*{Teil 1 -- Das Datenblatt befragen}
+
+Schlagt im Datenblatt die Tabelle \emph{Specifications} auf. Achtet genau darauf, für
+\emph{welchen} Versorgungsbereich eine Zeile gilt -- es gibt getrennte Zeilen für
+$V_S=\pm\SI{2{,}3}{V}\ldots\pm\SI{5}{V}$ und für $V_S=\pm\SI{5}{V}\ldots\pm\SI{18}{V}$.
+
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt]
+\item Sucht die Formel für die Verstärkung $G$ in Abhängigkeit vom äußeren Widerstand $R_G$
+und schreibt sie auf. Berechnet daraus $R_G$ für $G=50$. Welchen Wert aus der Kiste nehmt ihr,
+und welches $G$ ergibt sich damit wirklich?
+
+\item Der \emph{Output Swing} ist im Datenblatt \textbf{relativ} zu den Versorgungsschienen
+angegeben (z.\,B. $-V_S+\SI{1{,}1}{V}$). Rechnet die Grenzen in \textbf{absolute} Spannungen
+gegen Masse um und füllt ab:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4.6cm} >{\raggedright\arraybackslash}m{3.2cm} >{\raggedright\arraybackslash}m{3.2cm}}
+\toprule
+ & \textbf{bipolar} $\pm\SI{5}{V}$ & \textbf{unipolar} \SI{5}{V} \\
+\midrule
+$U_\text{out}$ von \ldots bis \ldots & & \\
+nutzbare Spanne & & \\
+Eingangs-Gleichtaktbereich & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\item Der Pin \texttt{REF} legt fest, auf welches Potential sich der Ausgang bezieht:
+$U_\text{out}=G\cdot U_D+U_\text{REF}$. Begründet mit euren Werten aus Aufgabe 2, warum bei
+\textbf{unipolarer} Versorgung ein \texttt{REF} an Masse eine schlechte Idee ist.
+\end{enumerate}
+
+\subsection*{Teil 2 -- Aufbau und bipolare Versorgung}
+
+Das Schaltbild zeigt das \textbf{Prinzip}. Links die Signalquelle: ein Spannungsteiler, dessen
+Mittelstück das Poti ist -- damit stellt ihr eine sehr kleine Differenzspannung $U_D$ fein ein.
+Rechts der AD620.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, thick, font=\footnotesize]
+% ============ Signalquelle ============
+\draw (0,4.3) node[anchor=south] {$V_+$} -- (0,4.0);
+\draw (0,4.0) to[R=\SI{22}{k\ohm}] (0,2.6);
+\draw (0,2.6) -- (0,2.55) node[anchor=east, xshift=-1mm, yshift=1mm] {A};
+\draw (0,2.55) to[R, l_=\SI{470}{\ohm}] (0,1.25);
+\draw (0,1.25) -- (0,1.0) node[anchor=east, xshift=-1mm, yshift=1mm] {B};
+\draw (0,1.0) to[R=\SI{22}{k\ohm}] (0,-0.4);
+\draw (0,-0.4) -- (0,-0.8) node[anchor=north] {$V_-$};
+% Schleifer
+\draw[-{Latex[length=1.8mm]}] (1.25,2.1) -- (0.17,2.1);
+% Leitung In+
+\draw (1.25,2.1) -- (4.6,2.1);
+\node[anchor=south] at (1.95,2.2) {Schleifer S};
+% Leitung In-
+\draw (0,1.0) -- (1.9,1.0) -- (1.9,0.5) -- (4.6,0.5);
+% Voltmeter U_D zwischen den beiden Eingangsleitungen
+\draw (3.4,2.1) to[rmeter, t=V] (3.4,0.5);
+\node[anchor=west] at (3.6,1.3) {$U_D$};
+% ============ AD620 ============
+\draw (4.6,2.9) -- (4.6,-0.3) -- (7.4,1.3) -- cycle;
+\node at (5.45,1.3) {\textbf{AD620}};
+\node[anchor=west] at (4.68,2.1) {$+$};
+\node[anchor=west] at (4.68,0.5) {$-$};
+\node[anchor=south] at (3.0,2.2) {};
+\node[anchor=south east] at (4.55,2.15) {In$+$ (3)};
+\node[anchor=north east] at (4.55,0.45) {In$-$ (2)};
+% R_G oben
+\draw (5.0,2.671) -- (5.0,3.75);
+\draw (5.9,2.157) -- (5.9,3.75);
+\draw (5.0,3.75) to[R=$R_G$] (5.9,3.75);
+\node[anchor=east] at (4.95,3.3) {(1)};
+\node[anchor=west] at (5.95,2.42) {(8)};
+% Versorgung
+\draw (6.5,1.814) -- (6.5,2.95);
+\node[anchor=south] at (6.5,3.0) {$V_+$ (7)};
+\draw (5.6,0.271) -- (5.6,-1.05);
+\node[anchor=north] at (5.6,-1.1) {$V_-$ (4)};
+% REF
+\draw (6.6,0.843) -- (6.6,-0.55) -- (7.35,-0.55);
+\node[anchor=west] at (7.4,-0.55) {\texttt{REF} (5)};
+% Ausgang
+\draw (7.4,1.3) -- (9.0,1.3);
+\node[anchor=south] at (8.2,1.35) {Out (6)};
+% Voltmeter U_out gegen Masse
+\draw (9.0,1.3) to[rmeter, t=V] (9.0,-0.5);
+\draw (9.0,-0.5) -- (9.0,-0.9) node[ground]{};
+\node[anchor=west] at (9.25,0.4) {$U_\text{out}$};
+\node[anchor=west, font=\scriptsize] at (9.25,-0.85) {Masse};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Hinweis zur bipolaren Schiene:} Zwei Netzgeräte liefern $\pm\SI{5}{V}$, wenn man sie
+\emph{in Reihe} schaltet und den \textbf{Verbindungspunkt} der beiden als gemeinsame Masse
+benutzt. Überlegt zuerst am Schaltbild, welcher Anschluss welches Geräts an diese Masse gehört,
+und prüft die drei Spannungen (gegen Masse und zwischen den Schienen) \textbf{mit dem Multimeter,
+bevor} der AD620 eingesteckt wird. Wie ihr das Prinzipschaltbild auf dem Steckbrett umsetzt,
+entscheidet ihr selbst.
+
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
+\item Baut die Schaltung mit $\pm\SI{5}{V}$, $R_G$ für $G\approx50$ und \texttt{REF} an Masse.
+Nehmt eine Messreihe auf -- das eine Multimeter misst $U_D$ (mV-Bereich!), das andere
+$U_\text{out}$:
+
+\begin{center}
+\begin{tabular}{m{2.2cm} m{2.0cm} m{2.0cm} m{2.0cm} m{2.0cm} m{2.0cm}}
+\toprule
+Potistellung & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+$U_D$ in \si{mV} & & & & & \\
+$U_\text{out}$ in \si{V} & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\item Zeichnet $U_\text{out}$ über $U_D$ und bestimmt die \textbf{Steigung} eurer Messpunkte.
+Vergleicht sie mit dem $G$, das ihr aus $R_G$ berechnet habt. Wie groß ist die Abweichung
+in Prozent?
+
+\item Tauscht nun die beiden Eingänge \texttt{In+} und \texttt{In$-$} und wiederholt zwei
+Messpunkte. Was passiert mit $U_\text{out}$ -- und was folgt daraus für die Frage, welche
+Signale diese Versorgung verarbeiten kann?
+
+\item Dreht das Poti bis an beide Anschläge. Ab welchem $U_\text{out}$ ändert sich der Ausgang
+\textbf{nicht mehr}, obwohl $U_D$ weiter wächst? Vergleicht diese beiden Werte mit euren
+Datenblatt-Grenzen aus Aufgabe 2 und benennt den Effekt.
+\end{enumerate}
+
+\subsection*{Teil 3 -- Dieselbe Schaltung, unipolar}
+
+Jetzt fällt die negative Schiene weg: $V_-$ kommt an \textbf{Masse}, versorgt wird nur noch mit
+\SI{5}{V}. An der Signalquelle ändert sich \textbf{nichts} -- schaut aber nach, wo ihr
+Eingangssignal jetzt gegenüber Masse liegt.
+
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
+\item Messt zuerst (noch ohne $U_\text{out}$ zu interpretieren) die Spannung am Punkt B gegen
+Masse. Liegt sie im Eingangs-Gleichtaktbereich aus Aufgabe 2? Begründet, warum der Teiler aus
+den beiden \SI{22}{k\ohm}-Widerständen das von allein erledigt.
+
+\item \texttt{REF} bleibt zunächst an Masse. Nehmt die Messreihe aus Aufgabe 4 erneut auf,
+jetzt auch mit \textbf{getauschten} Eingängen. Welcher Teil der Kennlinie aus Aufgabe 5 ist
+verschwunden? Erklärt es mit den Grenzen des Ausgangs.
+
+\item Legt \texttt{REF} auf \textbf{Mittenpotential}: Teiler aus den beiden
+\SI{1}{k\ohm}-Widerständen zwischen \SI{5}{V} und Masse. Messt $U_\text{out}$ bei $U_D=0$
+(Schleifer auf B) und danach die ganze Reihe in \textbf{beiden} Eingangspolaritäten.
+
+\item Bestimmt aus euren Messwerten den nutzbaren Ausgangsbereich und rechnet aus, welchen
+Signalhub $\pm U_{D,\text{max}}$ ihr bei eurem $G$ damit noch verstärken könnt.
+
+\item Stellt bipolar und unipolar gegenüber:
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}m{4.8cm} >{\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{3.4cm}}
+\toprule
+ & \textbf{bipolar} & \textbf{unipolar + REF-Mitte} \\
+\midrule
+nutzbare Ausgangsspanne & & \\
+$\pm U_{D,\text{max}}$ bei eurem $G$ & & \\
+Anzahl Netzgeräte & & \\
+kleinste / größte Ausgangsspannung & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\item \textbf{Die Entscheidung:} Das Signal soll später von einem Messsystem weiterverarbeitet
+werden, das ausschließlich Spannungen von \SI{0}{V} bis \SI{5}{V} verträgt -- negative
+Spannungen zerstören seinen Eingang. Welche Versorgung wählt ihr, und welchen Nachteil nehmt
+ihr dafür bewusst in Kauf? Antwortet in drei bis vier Sätzen mit Zahlen aus eurer Tabelle.
+\end{enumerate}
+
+\subsection*{Zusatzaufgabe}
+
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
+\item Ersetzt den \texttt{REF}-Teiler durch zwei \SI{22}{k\ohm}-Widerstände, sodass dieselben
+\SI{2{,}5}{V} aus einer \emph{hochohmigeren} Quelle kommen. Beobachtet $U_\text{out}$ bei
+unverändertem $U_D$ über eine Minute und während jemand die Schaltung mit der Hand umfasst.
+Was ändert sich -- und was folgt daraus für die Anforderung an eine Referenzspannung?
+
+\item Setzt ein $R_G$ ein, das $G\approx1000$ ergibt, und verbindet \textbf{beide} Eingänge
+mit dem Punkt B, sodass $U_D=0$ ist. Messt $U_\text{out}$. Sucht im Datenblatt die Werte
+$V_{OSI}$ und $V_{OSO}$ und vergleicht eure Messung mit
+\[
+U_\text{out}-U_\text{REF}=G\cdot\left(V_{OSI}+\frac{V_{OSO}}{G}\right).
+\]
+Formuliert daraus einen Satz, warum das \emph{größte} $G$ nicht das \emph{beste} $G$ ist.
+\end{enumerate}
+
+\end{document}
