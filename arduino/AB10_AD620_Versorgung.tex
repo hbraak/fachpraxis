@@ -71,7 +71,7 @@
 \midrule
 AD620 (DIP-8) & $\square$ & 2 Netzgeräte \SI{0}{V}--\SI{12}{V} \textbf{DC} & $\square$ \\
 Steckbrett & $\square$ & 2 Digitalmultimeter & $\square$ \\
-Potentiometer \SI{10}{k\ohm}, \textbf{linear} & $\square$ & Widerstände: 2$\times$\SI{470}{k\ohm}, 2$\times$\SI{1}{k\ohm}, 2$\times$\SI{22}{k\ohm} & $\square$ \\
+Potentiometer \SI{470}{\ohm}, \textbf{linear} & $\square$ & Widerstände: 4$\times$\SI{10}{k\ohm}, 3$\times$\SI{1}{k\ohm}, 2$\times$\SI{22}{k\ohm} & $\square$ \\
 Datenblatt AD620 (Ausdruck) & $\square$ & Steckbrücken / Kabel & $\square$ \\
 \bottomrule
 \end{tabular}
@@ -122,60 +122,65 @@ $U_\text{out}=G\cdot U_D+U_\text{REF}$. Begründet mit euren Werten aus Aufgabe 
 
 \subsection*{Teil 2 -- Aufbau und bipolare Versorgung}
 
-Das Schaltbild zeigt das \textbf{Prinzip}. Links die Signalquelle: ein Spannungsteiler, dessen
-Mittelstück das Poti ist -- damit stellt ihr eine sehr kleine Differenzspannung $U_D$ fein ein.
-Rechts der AD620.
+Das Schaltbild zeigt das \textbf{Prinzip}. Links die Signalquelle: eine
+\textbf{Wheatstone-Brücke}. Der linke Zweig liefert mit zwei gleichen Widerständen den festen
+Punkt~A, im rechten Zweig sitzt das Poti -- sein Schleifer ist Punkt~B. Steht der Schleifer in
+der Mitte, ist die Brücke \emph{abgeglichen} und $U_D=U_B-U_A=0$; jede Drehung verstimmt sie um
+wenige Millivolt. Rechts der AD620.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0, thick, font=\footnotesize]
-% ============ Signalquelle ============
-\draw (0,4.3) node[anchor=south] {$V_+$} -- (0,4.0);
-\draw (0,4.0) to[R=\SI{470}{k\ohm}] (0,2.6);
-\draw (0,2.6) -- (0,2.55) node[anchor=east, xshift=-1mm, yshift=1mm] {A};
-\draw (0,2.55) to[R, l_=\SI{10}{k\ohm}] (0,1.25);
-\draw (0,1.25) -- (0,1.0) node[anchor=east, xshift=-1mm, yshift=1mm] {B};
-\draw (0,1.0) to[R=\SI{470}{k\ohm}] (0,-0.4);
-\draw (0,-0.4) -- (0,-0.8) node[anchor=north] {$V_-$};
-% Schleifer
-\draw[-{Latex[length=1.8mm]}] (1.25,2.1) -- (0.17,2.1);
-% Leitung In+
-\draw (1.25,2.1) -- (4.6,2.1);
-\node[anchor=south] at (1.95,2.2) {Schleifer S};
-% Leitung In-
-\draw (0,1.0) -- (1.9,1.0) -- (1.9,0.5) -- (4.6,0.5);
-% Voltmeter U_D zwischen den beiden Eingangsleitungen
-\draw (3.4,2.1) to[rmeter, t=V] (3.4,0.5);
-\node[anchor=west] at (3.6,1.3) {$U_D$};
+% ============ Wheatstone-Bruecke ============
+\draw (0,4.0) -- (2.4,4.0);
+\draw (1.2,4.0) -- (1.2,4.5) node[anchor=south] {$V_+$};
+\draw (0,-0.6) -- (2.4,-0.6);
+\draw (1.2,-0.6) -- (1.2,-1.05) node[anchor=north] {$V_-$};
+% linker Zweig
+\draw (0,4.0) to[R, l_=\SI{10}{k\ohm}] (0,2.4);
+\draw (0,2.4) -- (0,1.0);
+\draw (0,1.0) to[R, l_=\SI{10}{k\ohm}] (0,-0.6);
+\node[anchor=east] at (-0.12,1.88) {A};
+% rechter Zweig mit Poti
+\draw (2.4,4.0) to[R=\SI{10}{k\ohm}] (2.4,2.6);
+\draw (2.4,2.6) to[R, l_=\SI{470}{\ohm}] (2.4,0.8);
+\draw (2.4,0.8) to[R=\SI{10}{k\ohm}] (2.4,-0.6);
+\draw[-{Latex[length=1.8mm]}] (3.7,1.7) -- (2.57,1.7);
+\node[anchor=south] at (3.3,1.78) {B};
+% B -> In+
+\draw (3.7,1.7) -- (4.3,1.7) -- (4.3,2.3) -- (5.8,2.3);
+% A -> In- (unten herum)
+\draw (0,1.7) -- (-1.7,1.7) -- (-1.7,-1.7) -- (4.9,-1.7) -- (4.9,0.7) -- (5.8,0.7);
+% Voltmeter U_D
+\draw (5.35,2.3) to[rmeter, t=V] (5.35,0.7);
+\node[anchor=east] at (5.2,1.5) {$U_D$};
 % ============ AD620 ============
-\draw (4.6,2.9) -- (4.6,-0.3) -- (7.4,1.3) -- cycle;
-\node at (5.45,1.3) {\textbf{AD620}};
-\node[anchor=west] at (4.68,2.1) {$+$};
-\node[anchor=west] at (4.68,0.5) {$-$};
-\node[anchor=south] at (3.0,2.2) {};
-\node[anchor=south east] at (4.55,2.15) {In$+$ (3)};
-\node[anchor=north east] at (4.55,0.45) {In$-$ (2)};
-% R_G oben
-\draw (5.0,2.671) -- (5.0,3.75);
-\draw (5.9,2.157) -- (5.9,3.75);
-\draw (5.0,3.75) to[R=$R_G$] (5.9,3.75);
-\node[anchor=east] at (4.95,3.3) {(1)};
-\node[anchor=west] at (5.95,2.42) {(8)};
+\draw (5.8,3.1) -- (5.8,-0.1) -- (8.6,1.5) -- cycle;
+\node at (6.65,1.5) {\textbf{AD620}};
+\node[anchor=west] at (5.88,2.3) {$+$};
+\node[anchor=west] at (5.88,0.7) {$-$};
+\node[anchor=south east] at (5.68,2.36) {In$+$ (3)};
+\node[anchor=north east] at (5.68,0.64) {In$-$ (2)};
+% R_G
+\draw (6.2,2.871) -- (6.2,3.95);
+\draw (7.1,2.357) -- (7.1,3.95);
+\draw (6.2,3.95) to[R=$R_G$] (7.1,3.95);
+\node[anchor=east] at (6.15,3.5) {(1)};
+\node[anchor=west] at (7.3,2.78) {(8)};
 % Versorgung
-\draw (6.5,1.814) -- (6.5,2.95);
-\node[anchor=south] at (6.5,3.0) {$V_+$ (7)};
-\draw (5.6,0.271) -- (5.6,-1.05);
-\node[anchor=north] at (5.6,-1.1) {$V_-$ (4)};
+\draw (7.7,2.014) -- (7.7,3.15);
+\node[anchor=south] at (7.7,3.2) {$V_+$ (7)};
+\draw (6.8,0.471) -- (6.8,-0.9);
+\node[anchor=north] at (6.8,-0.95) {$V_-$ (4)};
 % REF
-\draw (6.6,0.843) -- (6.6,-0.55) -- (7.35,-0.55);
-\node[anchor=west] at (7.4,-0.55) {\texttt{REF} (5)};
+\draw (7.8,1.043) -- (7.8,-0.35) -- (8.55,-0.35);
+\node[anchor=west] at (8.6,-0.35) {\texttt{REF} (5)};
 % Ausgang
-\draw (7.4,1.3) -- (9.0,1.3);
-\node[anchor=south] at (8.2,1.35) {Out (6)};
-% Voltmeter U_out gegen Masse
-\draw (9.0,1.3) to[rmeter, t=V] (9.0,-0.5);
-\draw (9.0,-0.5) -- (9.0,-0.9) node[ground]{};
-\node[anchor=west] at (9.25,0.4) {$U_\text{out}$};
-\node[anchor=west, font=\scriptsize] at (9.25,-0.85) {Masse};
+\draw (8.6,1.5) -- (10.2,1.5);
+\node[anchor=south] at (9.4,1.55) {Out (6)};
+\draw (10.2,1.5) to[rmeter, t=V] (10.2,-0.3);
+\draw (10.2,-0.3) -- (10.2,-0.7) node[ground]{};
+\node[anchor=west] at (10.45,0.6) {$U_\text{out}$};
+\node[anchor=west, font=\scriptsize] at (10.45,-0.65) {Masse};
 \end{tikzpicture}
 \end{center}
 
@@ -188,7 +193,7 @@ entscheidet ihr selbst.
 
 \begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
 \item Baut die Schaltung mit $\pm\SI{5}{V}$, $R_G$ für $G\approx50$ und \texttt{REF} an Masse.
-Nehmt eine Messreihe auf -- das eine Multimeter misst $U_D$ (mV-Bereich!), das andere
+Gleicht die Brücke zuerst ab: Poti so stellen, dass $U_D=0$ ist. Nehmt dann eine Messreihe auf -- das eine Multimeter misst $U_D$ (mV-Bereich!), das andere
 $U_\text{out}$:
 
 \begin{center}
@@ -223,16 +228,16 @@ Eingangssignal jetzt gegenüber Masse liegt.
 
 \begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
 \item Messt zuerst (noch ohne $U_\text{out}$ zu interpretieren) die Spannung am Punkt B gegen
-Masse. Liegt sie im Eingangs-Gleichtaktbereich aus Aufgabe 2? Begründet, warum der Teiler aus
-den beiden \SI{470}{k\ohm}-Widerständen das von allein erledigt.
+Masse. Liegt sie im Eingangs-Gleichtaktbereich aus Aufgabe 2? Begründet, warum die Brücke das
+von allein erledigt -- und warum der Wert sich nicht ändert, wenn ihr am Poti dreht.
 
 \item \texttt{REF} bleibt zunächst an Masse. Nehmt die Messreihe aus Aufgabe 4 erneut auf,
 jetzt auch mit \textbf{getauschten} Eingängen. Welcher Teil der Kennlinie aus Aufgabe 5 ist
 verschwunden? Erklärt es mit den Grenzen des Ausgangs.
 
 \item Legt \texttt{REF} auf \textbf{Mittenpotential}: Teiler aus den beiden
-\SI{1}{k\ohm}-Widerständen zwischen \SI{5}{V} und Masse. Messt $U_\text{out}$ bei $U_D=0$
-(Schleifer auf B) und danach die ganze Reihe in \textbf{beiden} Eingangspolaritäten.
+\SI{1}{k\ohm}-Widerständen zwischen \SI{5}{V} und Masse. Messt $U_\text{out}$ bei abgeglichener
+Brücke ($U_D=0$) und danach die ganze Reihe in \textbf{beiden} Eingangspolaritäten.
 
 \item Bestimmt aus euren Messwerten den nutzbaren Ausgangsbereich und rechnet aus, welchen
 Signalhub $\pm U_{D,\text{max}}$ ihr bei eurem $G$ damit noch verstärken könnt.
@@ -267,7 +272,7 @@ unverändertem $U_D$ über eine Minute und während jemand die Schaltung mit der
 Was ändert sich -- und was folgt daraus für die Anforderung an eine Referenzspannung?
 
 \item Setzt ein $R_G$ ein, das $G\approx1000$ ergibt, und verbindet \textbf{beide} Eingänge
-mit dem Punkt B, sodass $U_D=0$ ist. Messt $U_\text{out}$. Sucht im Datenblatt die Werte
+mit dem Punkt A, sodass $U_D=0$ ist. Messt $U_\text{out}$. Sucht im Datenblatt die Werte
 $V_{OSI}$ und $V_{OSO}$ und vergleicht eure Messung mit
 \[
 U_\text{out}-U_\text{REF}=G\cdot\left(V_{OSI}+\frac{V_{OSO}}{G}\right).
