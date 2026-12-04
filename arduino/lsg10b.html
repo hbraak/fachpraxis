@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lösung AB 10b — Bipolar oder unipolar?</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8f9fa; color: #2c3e50; line-height: 1.6; }
+  header { background: #2c3e50; color: white; padding: 1.5rem 2rem; }
+  header h1 { font-size: 1.5rem; }
+  header p { opacity: 0.8; margin-top: 0.3rem; font-size: 0.95rem; }
+  .container { max-width: 800px; margin: 1.5rem auto; padding: 0 1.5rem; }
+  h2 { color: #2c3e50; margin: 1.5rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid #27ae60; }
+  h3 { color: #27ae60; margin: 1rem 0 0.5rem; }
+  .code-block {
+    background: #1e1e1e; color: #d4d4d4; border-radius: 8px; padding: 1.2rem;
+    font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.9rem;
+    overflow-x: auto; margin: 0.8rem 0; line-height: 1.5; white-space: pre;
+  }
+  .code-block .kw { color: #569cd6; font-weight: bold; }
+  .code-block .fn { color: #dcdcaa; }
+  .code-block .cm { color: #6a9955; font-style: italic; }
+  .code-block .val { color: #b5cea8; }
+  .code-block .const { color: #4fc1ff; }
+  .info {
+    background: #e8f8f0; border-left: 4px solid #27ae60; padding: 1rem 1.2rem;
+    border-radius: 0 8px 8px 0; margin: 1rem 0;
+  }
+  .info strong { color: #27ae60; }
+  .warn {
+    background: #fdf3e7; border-left: 4px solid #e67e22; padding: 1rem 1.2rem;
+    border-radius: 0 8px 8px 0; margin: 1rem 0;
+  }
+  .warn strong { color: #d35400; }
+  table { border-collapse: collapse; margin: 0.8rem 0; width: 100%; }
+  th, td { border: 1px solid #ddd; padding: 0.5rem 0.8rem; text-align: left; }
+  th { background: #f0f0f0; }
+  code { background: #eef1f3; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
+  .nav { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+  .nav a {
+    background: #27ae60; color: white; padding: 0.5rem 1.2rem; border-radius: 6px;
+    text-decoration: none; font-size: 0.9rem; transition: background 0.2s;
+  }
+  .nav a:hover { background: #219a52; }
+  .nav a.outline { background: transparent; color: #27ae60; border: 2px solid #27ae60; }
+  .nav a.outline:hover { background: #e8f8f0; }
+  footer { text-align: center; padding: 2rem; color: #999; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lösung AB 10b: Bipolar oder unipolar?</h1>
+  <p>Der Instrumentenverstärker AD620 und die Grenzen seiner Versorgung</p>
+</header>
+<div class="container">
+
+<div class="nav">
+  <a href="AB10b_AD620_Versorgung.pdf">📄 Arbeitsblatt (PDF)</a>
+  <a href="lsg10a.html" class="outline">&larr; AB 10a (Brücke)</a>
+  <a href="./" class="outline">&larr; Übersicht</a>
+</div>
+
+<div class="info">
+  <strong>Die Leitidee:</strong> <strong>Derselbe Verstärker, drei Versorgungsvarianten</strong>
+  &mdash; und die Frage ist jedes Mal: <strong>Was erlaubt die Versorgung dem Signal?</strong>
+  Der AD620 bleibt auf dem Brett unverändert stehen, nur die Schienen und der
+  <code>REF</code>-Pin wandern. Daran entscheidet sich, ob der volle Brückenhub aus
+  AB&nbsp;10a (&plusmn;57,4&nbsp;mV) am Ausgang ankommt, ob die Hälfte der Kennlinie
+  verschwindet oder ob man die Verstärkung anpassen muss. Gerechnete Werte unten sind exakt;
+  Messwerte (Ruhelage, Steigung aus dem Diagramm, Offsets) <strong>streuen</strong> &mdash;
+  dort stehen Richtwerte, keine Zielzahlen.
+</div>
+
+<h2>Die Zahlen aus AB 10a, die hier gebraucht werden</h2>
+<table>
+<tr><th>Größe</th><th>Wert</th></tr>
+<tr><td>Differenzsignal U<sub>D</sub> (volle Potiauslenkung)</td><td>&plusmn;57,4 mV</td></tr>
+<tr><td>Gleichtaktspannung an beiden Eingängen</td><td>ca. 2,5 V</td></tr>
+<tr><td>Innenwiderstand der Quelle je Eingang</td><td>ca. 5 k&Omega;</td></tr>
+<tr><td>Anschluss</td><td>B &rarr; <code>In+</code> (3), A &rarr; <code>In&minus;</code> (2)</td></tr>
+</table>
+
+<h2>Teil 1 &mdash; Das Datenblatt befragen</h2>
+
+<h3>Aufgabe 1: Verstärkungsformel und R<sub>G</sub></h3>
+<div class="code-block">G = 1 + 49,4 k&Omega; / R_G        (AD620, Widerstand zwischen Pin 1 und Pin 8)</div>
+<p>Umgestellt und für G = 50 ausgerechnet:</p>
+<div class="code-block">R_G = 49,4 k&Omega; / (G &minus; 1) = 49 400 &Omega; / 49 = <strong>1008 &Omega;</strong></div>
+<p>Aus der Kiste nimmt man den <strong>1,00-k&Omega;</strong>-Widerstand &mdash; 1008 &Omega; ist
+kein Normwert. Damit ergibt sich wirklich:</p>
+<div class="code-block">G = 1 + 49,4 k&Omega; / 1,00 k&Omega; = 1 + 49,4 = <strong>50,4</strong>
+
+Abweichung vom Ziel: (50,4 &minus; 50)/50 = <strong>+0,8 %</strong></div>
+<div class="info"><strong>Bemerkenswert:</strong> 0,8 % Abweichung sind für diesen Versuch völlig
+unbedeutend &mdash; und trotzdem lohnt der Blick auf die 49,4&nbsp;k&Omega;: Dieser Widerstand
+ist <em>im Chip</em> und lasergetrimmt, deshalb steht im Datenblatt eine so eigenartige Zahl.
+Die Genauigkeit von G hängt damit fast nur von der Genauigkeit des <em>äußeren</em>
+R<sub>G</sub> ab. Mit einem 1-%-Widerstand ist G auf etwa 1 % bestimmt &mdash; mehr Genauigkeit
+holt man nur mit einem Präzisionswiderstand oder durch <strong>Messen der Steigung</strong>
+(Aufgabe 9).</div>
+
+<h3>Aufgabe 2: Output Swing und Eingangsbereich in absolute Spannungen umrechnen</h3>
+<p>Das Datenblatt gibt die Grenzen <strong>relativ zu den Schienen</strong> an, mit einem
+Abstand von etwa 1,1&hellip;1,2&nbsp;V. Also gilt &bdquo;obere Grenze = +V<sub>S</sub>
+&minus; 1,2&nbsp;V&ldquo; und &bdquo;untere Grenze = &minus;V<sub>S</sub> +
+1,1&nbsp;V&ldquo;.</p>
+<table>
+<tr><th></th><th>bipolar &plusmn;5 V</th><th>unipolar 5 V</th></tr>
+<tr><td>U<sub>out</sub> von &hellip; bis &hellip;</td><td>&minus;3,9 V &hellip; +3,8 V</td><td>+1,2 V &hellip; +3,8 V</td></tr>
+<tr><td>nutzbare Spanne</td><td><strong>ca. 7,7 V</strong></td><td><strong>nur ca. 2,6 V</strong></td></tr>
+<tr><td>Eingangs-Gleichtaktbereich</td><td>ca. &minus;3,8 V &hellip; +3,8 V</td><td>ca. +1,2 V &hellip; +3,8 V</td></tr>
+</table>
+<div class="warn"><strong>Der wichtigste Satz dieses Blattes steht in der rechten Spalte:</strong>
+Unipolar kann der Ausgang <strong>nichts unterhalb von etwa 1,2&nbsp;V</strong> erzeugen. Die
+5-V-Versorgung liefert nicht 5&nbsp;V nutzbaren Ausgang, sondern nur 2,6&nbsp;V &mdash; also
+<strong>knapp ein Drittel dessen, was bipolar möglich ist</strong>, obwohl die Spannung zwischen
+den Schienen nur halbiert wurde. Die 1,1&hellip;1,2&nbsp;V Abstand fallen an <em>jeder</em>
+Schiene an und kosten deshalb umso relativ mehr, je kleiner die Versorgung ist.</div>
+<p>Woher der Abstand kommt: Die Ausgangsstufe besteht aus Transistoren, die selbst eine
+Restspannung brauchen, um Strom zu führen. Der AD620 ist <em>kein</em> Rail-to-Rail-Verstärker
+&mdash; das ist keine Macke, sondern eine Eigenschaft seines Baujahrs und seiner
+Schaltungstopologie.</p>
+
+<h3>Aufgabe 3: Warum <code>REF</code> an Masse unipolar eine schlechte Idee ist</h3>
+<div class="code-block">U_out = G &middot; U_D + U_REF
+
+Mit U_REF = 0 V und U_D = 0 (abgeglichene Brücke) folgt:  U_out = 0 V</div>
+<p>Die Ruhelage wäre also <strong>0&nbsp;V</strong>. Nach Aufgabe 2 kann der Ausgang unipolar
+aber erst bei <strong>+1,2&nbsp;V</strong> beginnen &mdash; die geforderte Ruhelage liegt
+damit <strong>außerhalb des Ausgangsbereichs</strong>. Zwei Konsequenzen:</p>
+<ul style="margin:0.6rem 0 0.6rem 1.4rem">
+  <li>Der Ausgang <strong>klemmt bei ca. +1,2&nbsp;V</strong> fest, statt 0&nbsp;V anzuzeigen.</li>
+  <li>Jede <strong>negative Halbwelle fehlt vollständig</strong>: Ein negatives U<sub>D</sub>
+  müsste U<sub>out</sub> unter 0&nbsp;V drücken &mdash; unmöglich. <strong>Die halbe
+  Kennlinie ist weg.</strong></li>
+</ul>
+<p>Erst ein <code>REF</code> in der <em>Mitte</em> des nutzbaren Bereichs, also bei
+2,5&nbsp;V, legt die Ruhelage so, dass sich das Signal nach <strong>beiden</strong> Seiten
+bewegen kann. <code>REF</code> ist deshalb nicht ein beliebiger Masseanschluss, sondern der
+<strong>Nullpunkt der Ausgangskennlinie</strong> &mdash; er muss gewählt werden.</p>
+
+<h3>Aufgabe 4: Liegen die 2,5 V Gleichtakt im zulässigen Eingangsbereich?</h3>
+<table>
+<tr><th>Versorgung</th><th>zulässiger Eingangs-Gleichtakt</th><th>Sockel der Brücke</th><th>Ergebnis</th></tr>
+<tr><td>bipolar &plusmn;5 V</td><td>&minus;3,8 V &hellip; +3,8 V</td><td>2,5 V</td><td><strong>ja</strong>, mit 1,3 V Luft nach oben</td></tr>
+<tr><td>unipolar 5 V</td><td>+1,2 V &hellip; +3,8 V</td><td>2,5 V</td><td><strong>ja</strong>, mit 1,3 V Luft nach beiden Seiten</td></tr>
+</table>
+<p>Die 2,5&nbsp;V liegen in <strong>beiden</strong> Varianten bequem im erlaubten Fenster
+&mdash; unipolar sogar genau in der Mitte. Das Problem dieses Blattes liegt also
+<strong>nicht am Eingang</strong>, sondern <strong>allein am Ausgang</strong>.</p>
+<div class="info"><strong>Warum diese Prüfung trotzdem Pflicht ist:</strong> Hätte die Brücke einen
+Sockel von 4,5&nbsp;V (z.&nbsp;B. ein Teiler 9:1 statt 1:1), wäre unipolar
+<em>von vornherein</em> aussichtslos, egal wie gut man <code>REF</code> wählt &mdash; und man
+hätte stundenlang am Ausgang gesucht, obwohl der Eingang blind war. Vergleicht dazu
+AB&nbsp;10a, Aufgabe 13: Mit 10&nbsp;V Brückenspannung steigt der Sockel auf 5,0&nbsp;V und
+fällt damit unipolar aus dem Fenster. Beide Enden immer getrennt prüfen.</div>
+
+<h2>Teil 2 &mdash; Der Verstärker allein</h2>
+
+<h3>Aufgabe 5: Bipolar, <code>REF</code> an Masse, beide Eingänge auf M</h3>
+<p><strong>Erwartung:</strong> Der Teiler aus zwei 10 k&Omega; liefert
+U<sub>M</sub> = 2,500&nbsp;V. Weil beide Eingänge auf demselben Punkt liegen, ist
+U<sub>D</sub> = 0 <em>exakt</em>, also:</p>
+<div class="code-block">U_out = G &middot; 0 + U_REF = 0 V</div>
+<p><strong>Messung (Richtwerte, streuen):</strong> U<sub>M</sub> &asymp; 2,50&nbsp;V wie
+gerechnet; U<sub>out</sub> &asymp; <strong>einige Millivolt</strong>, typisch
+0&hellip;5&nbsp;mV, mit beliebigem Vorzeichen.</p>
+<p><strong>Woher die Restspannung?</strong> Vom <strong>Offset</strong> des Verstärkers. Nach
+der Formel aus Aufgabe 17 gilt mit typisch V<sub>OSI</sub> = 20&nbsp;µV und
+V<sub>OSO</sub> = 400&nbsp;µV:</p>
+<div class="code-block">U_out = G &middot; (V_OSI + V_OSO/G) = 50,4 &middot; (20 µV + 400 µV/50,4) = <strong>1,4 mV</strong></div>
+<p>Das ist die richtige Größenordnung. Wichtig ist hier nur die Erkenntnis:
+<strong>U<sub>out</sub> ist nicht 0, aber vernachlässigbar klein</strong> gegenüber den Volt,
+die später das Nutzsignal liefert. Der Ausgang <em>kann</em> bipolar bei 0&nbsp;V stehen
+&mdash; das wird unipolar gleich anders.</p>
+
+<h3>Aufgabe 6: <code>REF</code> auf +2,5 V legen</h3>
+<p><strong>Messung:</strong> U<sub>out</sub> springt auf <strong>ca. 2,5&nbsp;V</strong> (plus
+dieselben wenigen Millivolt Offset). An U<sub>D</sub> hat sich nichts geändert &mdash; es ist
+weiter 0.</p>
+<div class="code-block">U_out = G &middot; U_D + U_REF = 0 + 2,5 V = 2,5 V</div>
+<p><strong>Was <code>REF</code> also festlegt:</strong> solange U<sub>D</sub> = 0 ist, ist
+U<sub>out</sub> = U<sub>REF</sub>. <code>REF</code> bestimmt die <strong>Ruhelage</strong> des
+Ausgangs, also den Arbeitspunkt oder &bdquo;elektrischen Nullpunkt&ldquo; der Kennlinie.
+Er <strong>verschiebt</strong> die Kennlinie parallel nach oben oder unten, ohne ihre
+<strong>Steigung</strong> (also G) anzutasten.</p>
+<div class="info"><strong>Die Rollenverteilung, die man sich merken sollte:</strong>
+<code>R<sub>G</sub></code> bestimmt die <strong>Steigung</strong> der Kennlinie,
+<code>REF</code> bestimmt ihren <strong>Achsenabschnitt</strong>. Zwei unabhängige
+Stellschrauben &mdash; genau wie m und b bei y = m&middot;x + b. Mit U<sub>out</sub> =
+G&middot;U<sub>D</sub> + U<sub>REF</sub> steht die Geradengleichung sogar wortwörtlich im
+Datenblatt.</div>
+
+<h3>Aufgabe 7: Umbau auf unipolar &mdash; <code>REF</code> an Masse, dann an 2,5 V</h3>
+<table>
+<tr><th>Fall</th><th>erwartet nach Formel</th><th>gemessen (Richtwert)</th><th>Deutung</th></tr>
+<tr><td><code>REF</code> an Masse</td><td>0 V</td><td><strong>ca. 1,1 &hellip; 1,2 V</strong></td><td>Ausgang <strong>klemmt</strong> an der unteren Grenze</td></tr>
+<tr><td><code>REF</code> an 2,5 V</td><td>2,5 V</td><td>ca. 2,5 V</td><td>Ausgang arbeitet normal</td></tr>
+</table>
+<p><strong>Erklärung des ersten Wertes mit den Grenzen aus Aufgabe 2:</strong> Die Formel
+verlangt 0&nbsp;V, der Ausgang kann unipolar aber nur bis
+<strong>&minus;V<sub>S</sub> + 1,1&nbsp;V = 0&nbsp;V + 1,1&nbsp;V</strong> herunter. Er tut,
+was eine gesättigte Stufe immer tut: Er geht so weit, wie er kann, und bleibt dort stehen.
+Der gemessene Wert ist <strong>kein Rechenergebnis, sondern eine Bauteilgrenze</strong>
+&mdash; deshalb reagiert er auch nicht auf U<sub>D</sub>.</p>
+<div class="warn"><strong>Diagnosewert fürs Praktikum:</strong> Wenn ein Ausgang auf ca. 1,1&nbsp;V
+oder ca. 3,8&nbsp;V festhängt und sich nicht rührt, egal was man am Eingang macht, dann ist
+das immer dieselbe Diagnose: <strong>Sättigung</strong>. Nicht am Eingang weitersuchen, sondern
+<code>REF</code> oder G korrigieren. Mit dieser Erkenntnis spart man sich später viel
+Kabelwackeln.</div>
+
+<h2>Teil 3 &mdash; Die Brücke anschließen</h2>
+
+<h3>Aufgabe 8: Messreihe bipolar, <code>REF</code> an Masse</h3>
+<p><strong>Beispielreihe &mdash; eure Potistellungen sind andere, das Muster ist dasselbe:</strong></p>
+<table>
+<tr><th>Potistellung</th><th>1</th><th>2</th><th>3 (abgegl.)</th><th>4</th><th>5</th></tr>
+<tr><td>U<sub>D</sub> in mV</td><td>&minus;49</td><td>&minus;24</td><td>0,3</td><td>+25</td><td>+51</td></tr>
+<tr><td>U<sub>out</sub> in V</td><td>&minus;2,47</td><td>&minus;1,21</td><td>0,02</td><td>+1,26</td><td>+2,57</td></tr>
+</table>
+<p>Jeder Wert ist etwa das 50-Fache von U<sub>D</sub> &mdash; und <strong>beide Vorzeichen
+erscheinen</strong>. Das ist der Normalfall, mit dem man alle folgenden Varianten vergleicht.</p>
+
+<h3>Aufgabe 9: Steigung aus dem Diagramm, Vergleich mit G</h3>
+<p>Trägt man U<sub>out</sub> über U<sub>D</sub> auf, liegen die fünf Punkte auf einer
+<strong>Geraden durch (fast) den Ursprung</strong>. Die Steigung ist das gemessene G:</p>
+<div class="code-block">m = &Delta;U_out / &Delta;U_D
+  = (2,57 V &minus; (&minus;2,47 V)) / (51 mV &minus; (&minus;49 mV))
+  = 5,04 V / 0,100 V = <strong>50,4</strong>
+
+Abweichung vom gerechneten G = 50,4:  <strong>0 %</strong> in diesem Beispiel</div>
+<p><strong>Realistisch erwartbar sind Abweichungen von einigen Prozent</strong>, typisch
+<strong>0&hellip;3 %</strong>. Nutzt dafür immer die beiden <em>äußersten</em> Punkte &mdash;
+oder besser eine Ausgleichsgerade über alle fünf. Ursachen der Abweichung:</p>
+<ul style="margin:0.6rem 0 0.6rem 1.4rem">
+  <li>Toleranz von R<sub>G</sub> (1 % Fehler in R<sub>G</sub> &rarr; etwa 1 % in G).</li>
+  <li>Ablesefehler beider Multimeter, besonders im mV-Bereich.</li>
+  <li>Der Offset aus Aufgabe 5 verschiebt die Gerade, verändert ihre
+  <strong>Steigung aber nicht</strong> &mdash; deshalb ist die Steigung die robustere
+  Größe und der y-Achsenabschnitt die empfindlichere.</li>
+</ul>
+<div class="info"><strong>Das ist eine Kalibrierung.</strong> Die gemessene Steigung ist
+verlässlicher als der aus R<sub>G</sub> gerechnete Wert, weil sie <em>alles</em> enthält:
+den wahren R<sub>G</sub>, den internen Widerstand, Zuleitungen. Wer ein Messgerät baut, nimmt
+immer die gemessene Kennlinie &mdash; nicht die aus dem Datenblatt gerechnete.</div>
+
+<h3>Aufgabe 10: Beide Anschläge &mdash; vorher rechnen, dann prüfen</h3>
+<div class="code-block">Vorhersage:
+U_out = G &middot; U_D,max = 50,4 &middot; (&plusmn;57,4 mV) = <strong>&plusmn;2,89 V</strong>
+
+Vergleich mit der Ausgangsgrenze bipolar (Aufgabe 2): &minus;3,9 V &hellip; +3,8 V
+&rarr; <strong>2,89 V &lt; 3,8 V</strong>  und  &minus;2,89 V &gt; &minus;3,9 V</div>
+<p><strong>Ergebnis: Der Ausgang klemmt hier NICHT.</strong> Mit noch rund 0,9&nbsp;V Reserve
+nach oben und 1,0&nbsp;V nach unten wird der <strong>gesamte Brückenhub vollständig
+abgebildet</strong>. Gemessen bestätigt sich das: Man findet ungefähr
+<strong>&plusmn;2,8&hellip;2,9&nbsp;V</strong>, und der Ausgang reagiert bis an den letzten
+Grad Drehwinkel noch auf das Poti.</p>
+<div class="info"><strong>Dass nichts klemmt, ist die eigentliche Erkenntnis.</strong> Die Kombination
+&bdquo;bipolar &plusmn;5&nbsp;V, G = 50,4, voller Brückenhub&ldquo; ist <strong>gut
+dimensioniert</strong>: Sie nutzt rund 75 % des verfügbaren Ausgangsbereichs, ohne an die
+Grenze zu stoßen. Genau dieser Zustand geht im nächsten Schritt verloren &mdash; und erst,
+weil man ihn hier einmal <em>funktionierend</em> gesehen hat, erkennt man den Unterschied als
+Problem der <strong>Versorgung</strong> und nicht als Fehler im Aufbau.</div>
+
+<h3>Aufgabe 11: Unipolar, <code>REF</code> an Masse &mdash; welcher Teil der Kennlinie fehlt?</h3>
+<p><strong>Die gesamte negative Hälfte ist verschwunden.</strong> Beispielreihe:</p>
+<table>
+<tr><th>U<sub>D</sub> in mV</th><th>&minus;57</th><th>&minus;24</th><th>0</th><th>+25</th><th>+57</th></tr>
+<tr><td>U<sub>out</sub> bipolar (A. 8/10)</td><td>&minus;2,89</td><td>&minus;1,21</td><td>0,0</td><td>+1,26</td><td>+2,89</td></tr>
+<tr><td>U<sub>out</sub> <strong>unipolar</strong>, REF = 0</td><td>1,2</td><td>1,2</td><td>1,2</td><td>1,26</td><td>+2,89</td></tr>
+</table>
+<p>Für <strong>alle</strong> negativen U<sub>D</sub> &mdash; und darüber hinaus für jedes
+U<sub>D</sub> unter etwa +24&nbsp;mV &mdash; steht der Ausgang unbeweglich bei
+<strong>ca. 1,2&nbsp;V</strong>. Die Kennlinie ist links abgeschnitten und verläuft dort
+<strong>waagerecht</strong>.</p>
+<div class="code-block">Erklärung mit den Grenzen aus Aufgabe 2:
+untere Ausgangsgrenze unipolar = 0 V + 1,1 ... 1,2 V
+
+gefordert bei U_D = &minus;57,4 mV:   U_out = 50,4 &middot; (&minus;0,0574 V) = &minus;2,89 V
+m&ouml;glich:                             nichts unter +1,2 V
+&rarr; der Ausgang kann dem Signal nicht folgen und bleibt in der S&auml;ttigung.
+
+Erst ab U_D &gt; 1,2 V / 50,4 = <strong>24 mV</strong> l&ouml;st sich der Ausgang von der Grenze.</div>
+<p><strong>Die Konsequenz für ein Messgerät:</strong> Man verliert nicht nur die Hälfte des
+Bereichs &mdash; man verliert sie <strong>unbemerkt</strong>. Der Ausgang zeigt eine saubere,
+plausible Spannung von 1,2&nbsp;V an; nichts daran sieht nach einem Fehler aus. Ein
+nachgeschaltetes Messsystem würde diese 1,2&nbsp;V treu in einen Messwert umrechnen und
+beliebig verschiedene Sensorzustände auf dieselbe Zahl abbilden. <strong>Sättigung lügt nicht
+auffällig, sondern unauffällig.</strong></p>
+
+<h3>Aufgabe 12: Unipolar mit <code>REF</code> = 2,5 V &mdash; welcher Signalhub bleibt?</h3>
+<p>Jetzt sitzt die Ruhelage in der Mitte des nutzbaren Fensters, und die Kennlinie kann nach
+beiden Seiten ausweichen &mdash; aber nur noch kurz:</p>
+<div class="code-block">nutzbarer Ausgangsbereich (gemessen, vgl. A. 2):  1,2 V ... 3,8 V
+Ruhelage (REF):                                   2,5 V
+Aussteuerung um die Ruhelage:                     <strong>&plusmn;1,3 V</strong>
+
+&plusmn;U_D,max = 1,3 V / G = 1,3 V / 50,4 = <strong>&plusmn;25,8 mV &asymp; &plusmn;26 mV</strong></div>
+<table>
+<tr><th>Größe</th><th>Wert</th></tr>
+<tr><td>von der Schaltung verarbeitbar</td><td>&plusmn;26 mV</td></tr>
+<tr><td>von der Brücke geliefert (AB 10a)</td><td>&plusmn;57,4 mV</td></tr>
+<tr><td>Verhältnis</td><td>26 / 57,4 = <strong>0,45</strong></td></tr>
+</table>
+<p><strong>Passt beides zusammen? Nein &mdash; und das ist der Punkt der Aufgabe.</strong> Die
+Brücke liefert mehr als doppelt so viel Signal, wie diese Betriebsart annehmen kann. Praktisch
+heißt das: <strong>Ab etwa der halben Potiauslenkung in jede Richtung klemmt der Ausgang</strong>
+&mdash; bei etwa 3,8&nbsp;V nach oben, bei etwa 1,2&nbsp;V nach unten. Nur das mittlere knappe
+halbe Drehfenster ist brauchbar; an den Rändern wird es wieder still.</p>
+<div class="warn"><strong>Wichtig richtig zu lesen:</strong> Hier ist nichts kaputt und nichts
+falsch aufgebaut. <strong>Verstärker und Quelle passen nur nicht zueinander.</strong>
+<code>REF</code> = 2,5 V hat das Problem aus Aufgabe 11 gelöst (beide Vorzeichen sind zurück),
+aber nicht beseitigt &mdash; es hat es <em>halbiert und symmetrisch verteilt</em>. Lösen kann
+man es nur über die dritte Stellschraube: <strong>die Verstärkung G</strong>, siehe Aufgabe
+15.</div>
+
+<h2>Teil 4 &mdash; Die Entscheidung</h2>
+
+<h3>Aufgabe 13: Die drei Betriebsarten im Vergleich</h3>
+<table>
+<tr><th></th><th>bipolar, <code>REF</code>=0</th><th>unipolar, <code>REF</code>=0</th><th>unipolar, <code>REF</code>=2,5 V</th></tr>
+<tr><td>nutzbare Ausgangsspanne</td><td>&minus;3,9 &hellip; +3,8 V<br><strong>7,7 V</strong></td><td>+1,2 &hellip; +3,8 V<br>davon nur <strong>2,6 V</strong>, und <strong>nur eine Richtung</strong></td><td>+1,2 &hellip; +3,8 V<br><strong>2,6 V</strong>, symmetrisch</td></tr>
+<tr><td>&plusmn;U<sub>D,max</sub> bei G = 50,4</td><td><strong>&plusmn;57,4 mV</strong> (voller Hub, klemmt nicht)</td><td>&minus;0 mV / +26 mV (nur positiv)</td><td><strong>&plusmn;26 mV</strong></td></tr>
+<tr><td>Anzahl Netzgeräte</td><td><strong>2</strong> (in Reihe, Mitte = Masse)</td><td>1</td><td>1</td></tr>
+<tr><td>Ausgang bei U<sub>D</sub> = 0</td><td>ca. 0 V (nur Offset)</td><td><strong>ca. 1,2 V, geklemmt</strong></td><td>ca. 2,5 V</td></tr>
+<tr><td>negative Ausgangsspannungen?</td><td><strong>ja</strong> (bis &minus;3,9 V)</td><td>nein</td><td>nein</td></tr>
+</table>
+
+<h3>Aufgabe 14: Die Entscheidung für ein 0-V-bis-5-V-Messsystem</h3>
+<p><strong>Gewählt wird: unipolar 5 V mit <code>REF</code> = 2,5 V.</strong></p>
+<p>Begründung in Zahlen: Die bipolare Variante liefert bei voller Potiauslenkung
+<strong>&minus;2,89&nbsp;V</strong> am Ausgang. Eine negative Spannung <strong>zerstört den
+Eingang</strong> des Messsystems &mdash; damit ist bipolar ausgeschlossen, obwohl es
+elektrisch die beste Variante wäre. Unipolar mit <code>REF</code> an Masse scheidet ebenfalls
+aus: Dort fehlt nach Aufgabe 11 die halbe Kennlinie, und der Ausgang klemmt schon im Ruhezustand
+bei 1,2&nbsp;V. Bleibt unipolar mit <code>REF</code> = 2,5&nbsp;V: Der Ausgang bleibt
+garantiert zwischen <strong>1,2&nbsp;V und 3,8&nbsp;V</strong>, also immer im erlaubten
+Fenster 0&hellip;5&nbsp;V, und er reagiert auf <strong>beide</strong> Signalrichtungen.</p>
+<p><strong>Der bewusst in Kauf genommene Nachteil:</strong> Von den 7,7&nbsp;V bipolarer
+Ausgangsspanne bleiben nur <strong>2,6&nbsp;V</strong> übrig, also ein Drittel. Bei
+unverändertem G = 50,4 sind damit nur noch <strong>&plusmn;26&nbsp;mV</strong> der
+&plusmn;57,4&nbsp;mV verarbeitbar &mdash; <strong>weniger als die Hälfte des Messbereichs der
+Brücke</strong>. Außerdem verschenkt man die untersten 1,2&nbsp;V und die obersten 1,2&nbsp;V
+des Eingangsfensters des Messsystems. Dafür braucht man nur <em>ein</em> Netzgerät, und man
+beschädigt nichts.</p>
+<div class="info"><strong>Die Lehre:</strong> Die technisch beste Variante ist nicht automatisch die
+richtige. Welche Versorgung man nimmt, entscheidet hier <strong>nicht der Verstärker, sondern
+das Gerät dahinter</strong>. Und der Nachteil, den man einkauft, ist nicht endgültig: Er lässt
+sich mit der Wahl von G weitgehend zurückholen &mdash; siehe Aufgabe 15.</div>
+
+<h3>Aufgabe 15: Das beste G für den 0-V-bis-5-V-Bereich</h3>
+<p>Verlangt ist: Der <strong>volle</strong> Brückenhub &plusmn;57,4&nbsp;mV soll genau den
+nutzbaren Ausgangsbereich &plusmn;1,3&nbsp;V um die Ruhelage von 2,5&nbsp;V ausfüllen &mdash;
+ohne zu klemmen.</p>
+<div class="code-block">G = U_out,max / U_D,max = 1,3 V / 57,4 mV = <strong>22,6</strong>
+
+R_G = 49,4 k&Omega; / (G &minus; 1) = 49 400 &Omega; / 21,6 = <strong>2,29 k&Omega;</strong></div>
+<p>Praktisch nimmt man den Normwert <strong>2,2 k&Omega;</strong> (dann ist G = 1 + 49,4/2,2 =
+<strong>23,5</strong>) oder einen Wert etwas darüber, z.&nbsp;B. 2,4 k&Omega; (G = 21,6). Mit
+<strong>G &asymp; 22</strong> ergibt der volle Hub:</p>
+<div class="code-block">U_out = 2,5 V &plusmn; 22 &middot; 57,4 mV = 2,5 V &plusmn; 1,26 V  =  1,24 V ... 3,76 V</div>
+<p>Das liegt punktgenau innerhalb von 1,2&hellip;3,8&nbsp;V: <strong>Der Bereich wird voll
+ausgenutzt, ohne zu klemmen.</strong></p>
+<div class="warn"><strong>Lieber ein kleines Stück darunter bleiben.</strong> Wer G = 23,5 nimmt,
+landet rechnerisch bei 1,15&hellip;3,85&nbsp;V &mdash; also minimal <em>außerhalb</em>. Da
+Bauteiltoleranzen, Versorgungsschwankungen und der Offset ebenfalls ein paar Prozent
+beisteuern, plant man bei Aussteuerungsrechnungen immer <strong>etwas Reserve</strong> ein
+(typisch 10 %). Ein Messgerät, das genau am Rand auslegt, klemmt im Betrieb irgendwann
+doch.</div>
+<div class="info"><strong>Rückblick auf das ganze Blatt:</strong> Drei Stellschrauben, drei
+verschiedene Wirkungen &mdash; die <strong>Versorgung</strong> setzt das Fenster,
+<code>REF</code> legt die Ruhelage in dessen Mitte, und <strong>G</strong> passt die Größe des
+Signals an das Fenster an. Alle drei müssen zusammenpassen; keine einzelne lässt sich
+unabhängig von den anderen &bdquo;richtig&ldquo; wählen. Genau das ist der Unterschied
+zwischen einem Bauteil kennen und eine Schaltung dimensionieren.</div>
+
+<h2>Zusatzaufgaben</h2>
+
+<h3>Aufgabe 16: <code>REF</code> aus zwei 22-k&Omega;-Widerständen &mdash; eine hochohmige Referenz</h3>
+<p><strong>Beobachtung:</strong> U<sub>out</sub> ist nicht mehr stabil. Über eine Minute
+<strong>driftet</strong> der Wert langsam um einige Millivolt bis einige Zehntelvolt, und sobald
+jemand die Schaltung mit der Hand umfasst, <strong>springt oder zappelt die Anzeige
+sichtbar</strong> &mdash; obwohl sich an U<sub>D</sub> nichts geändert hat.</p>
+<table>
+<tr><th>REF-Teiler</th><th>Innenwiderstand der Referenz</th></tr>
+<tr><td>2 &times; 1,0 k&Omega;</td><td>1 k&Omega; &#8741; 1 k&Omega; = <strong>500 &Omega;</strong></td></tr>
+<tr><td>2 &times; 22 k&Omega;</td><td>22 k&Omega; &#8741; 22 k&Omega; = <strong>11 k&Omega;</strong></td></tr>
+</table>
+<p><strong>Zwei Ursachen, beide eine Folge der 11 k&Omega;:</strong></p>
+<ul style="margin:0.6rem 0 0.6rem 1.4rem">
+  <li><strong>Der <code>REF</code>-Pin zieht Strom.</strong> Er ist kein reiner Messeingang,
+  sondern speist die interne Ausgangsstufe. Dieser Strom fällt über den Innenwiderstand der
+  Referenz ab &mdash; über 500 &Omega; praktisch unmerklich, über 11 k&Omega; durchaus
+  messbar. Und weil der Strom mit der Ausgangsspannung schwankt, verschiebt sich die Ruhelage
+  <em>je nach Messwert</em>: ein Fehler, der mit dem Signal selbst mitläuft und daher kaum
+  durchschaubar ist.</li>
+  <li><strong>Der Knoten wird empfindlich gegen Einstreuung.</strong> Ein hochohmiger Knoten
+  lädt sich über die unvermeidlichen Streukapazitäten der Umgebung schon von kleinsten
+  Störströmen um. Die Hand wirkt als Kondensator gegen das 230-V-Netz
+  (<strong>kapazitive Kopplung</strong>) und koppelt eine <strong>50-Hz-Störung</strong> ein
+  &mdash; die man am trägen Multimeter als Zappeln oder Wegdriften sieht. Über 500 &Omega;
+  fließt dieser Störstrom wirkungslos nach Masse ab; über 11 k&Omega; erzeugt er eine
+  22-mal größere Störspannung, und der Verstärker verstärkt sie treu mit.</li>
+</ul>
+<div class="info"><strong>Die Forderung an eine Referenzspannung:</strong> Sie muss
+<strong>niederohmig</strong> sein &mdash; ein einfacher hochohmiger Spannungsteiler genügt
+nicht. Im Idealfall wird der Teiler über einen <strong>Operationsverstärker als
+Impedanzwandler</strong> (Spannungsfolger) gepuffert: Der setzt dieselben 2,5 V mit einem
+Innenwiderstand von Milliohm nach, ohne den Teiler zu belasten. Die billige Zwischenlösung ist
+ein niederohmiger Teiler plus ein Kondensator (z.&nbsp;B. 100&nbsp;nF) von
+<code>REF</code> nach Masse, der die Einstreuung kurzschließt &mdash; gegen den
+Stromfehler hilft er allerdings nicht.</div>
+<div class="warn"><strong>Die allgemeine Regel dahinter:</strong> Niemals einen hochohmigen Knoten
+in einer Schaltung stehen lassen, dessen Potential genau stimmen muss. Das gilt für
+<code>REF</code>, für Vorspannungen und erst recht für offene Eingänge &mdash; vergleicht
+AB&nbsp;4b, wo gerade diese Empfindlichkeit eines offenen Analogeingangs <em>ausgenutzt</em>
+wurde, um Zufallszahlen zu erzeugen. Dieselbe Physik, einmal Störung, einmal Nutzen.</div>
+
+<h3>Aufgabe 17: G &asymp; 1000 &mdash; warum das größte G nicht das beste ist</h3>
+<div class="code-block">R_G = 49,4 k&Omega; / (1000 &minus; 1) = 49 400 &Omega; / 999 = <strong>49,4 &Omega;</strong>
+(praktisch: 47 &Omega; aus der Normreihe &rarr; G = 1 + 49,4 k&Omega;/47 &Omega; = 1052)</div>
+<p>Beide Eingänge liegen auf Punkt A, also ist U<sub>D</sub> = 0 <em>exakt</em>, und nach der
+Formel müsste U<sub>out</sub> = U<sub>REF</sub> sein. <strong>Gemessen wird stattdessen eine
+deutliche Abweichung &mdash; typisch einige 10&nbsp;mV, und ihr Vorzeichen ist von Exemplar zu
+Exemplar verschieden.</strong></p>
+<div class="code-block">U_out &minus; U_REF = G &middot; (V_OSI + V_OSO/G)
+
+Datenblatt (typ.):   V_OSI = 15 ... 30 µV      V_OSO = einige 100 µV
+
+mit V_OSI = 20 µV, V_OSO = 400 µV:
+
+G = 1000:   1000 &middot; (20 µV + 0,4 µV) = <strong>20,4 mV</strong>   &rarr; der Eingangsoffset macht 98 % aus
+G = 50,4:   50,4 &middot; (20 µV + 7,9 µV) = <strong>1,4 mV</strong>    &rarr; beide Anteile vergleichbar
+G = 1:      1    &middot; (20 µV + 400 µV) = <strong>0,42 mV</strong>  &rarr; der Ausgangsoffset dominiert</div>
+<p>Man sieht die Arbeitsteilung der beiden Datenblattwerte: <strong>V<sub>OSI</sub></strong>
+(Eingangs-Offset) wird <strong>voll mitverstärkt</strong> und wächst proportional mit G;
+<strong>V<sub>OSO</sub></strong> (Ausgangs-Offset) ist konstant und fällt relativ immer weniger
+ins Gewicht. <strong>Bei großem G dominiert der Eingangsoffset</strong> &mdash; und er ist nicht
+vom Nutzsignal zu unterscheiden, denn der Verstärker verstärkt ihn genauso.</p>
+<p><strong>Was das praktisch kostet:</strong> Die 20&nbsp;mV sind verschenkter
+<strong>Aussteuerbereich</strong> &mdash; die Ruhelage sitzt nicht dort, wo man sie hingelegt
+hat, und die Kennlinie klemmt auf einer Seite früher. Dazu kommt bei großem G:</p>
+<ul style="margin:0.6rem 0 0.6rem 1.4rem">
+  <li>Die <strong>Bandbreite sinkt</strong> (beim AD620 von ca. 1&nbsp;MHz bei G = 1 auf
+  wenige kHz bei G = 1000) &mdash; schnelle Signale werden verschliffen.</li>
+  <li>Der <strong>Temperaturgang des Offsets</strong> wird genauso mitverstärkt: Die Ruhelage
+  wandert, während die Schaltung warm wird.</li>
+  <li>Das <strong>Rauschen</strong> am Eingang wird ebenfalls mitverstärkt &mdash; man
+  gewinnt nichts an Signal-Rausch-Verhältnis, nur an Zeigerausschlag.</li>
+</ul>
+<div class="info"><strong>Der Satz zum Mitnehmen:</strong> Das größte G ist nicht das beste, weil
+der Verstärker <strong>seine eigenen Fehler genauso verstärkt wie das Signal</strong> &mdash;
+der Eingangsoffset wird bei G = 1000 zu 20&nbsp;mV am Ausgang und frisst Aussteuerbereich, die
+Bandbreite sinkt, der Temperaturgang wächst mit. Man wählt G deshalb <strong>nur so groß wie
+nötig</strong>: gerade so, dass das Signal den Ausgangsbereich ausfüllt &mdash; also genau
+G &asymp; 22 aus Aufgabe 15.</div>
+
+<div class="nav">
+  <a href="AB10b_AD620_Versorgung.pdf">📄 Arbeitsblatt (PDF)</a>
+  <a href="lsg10a.html" class="outline">&larr; AB 10a (Brücke)</a>
+  <a href="./" class="outline">&larr; Übersicht</a>
+</div>
+
+</div>
+<footer>Fachpraxis 12NP &middot; Lore-Lorentz-Schule Düsseldorf<!-- legal-links --><div style="margin-top:0.8rem;font-size:0.8rem"><a href="../impressum.html">Impressum</a> &nbsp;&middot;&nbsp; <a href="../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
