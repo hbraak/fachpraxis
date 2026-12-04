@@ -81,153 +81,119 @@ Widerstände: 4$\times$\SI{10}{k\ohm} & $\square$ & Steckbrücken / Kabel & $\sq
 \bottomrule
 \end{tabular}
 \par}
-\vspace{1pt}
+\vspace{3pt}
 
-{\small Teil 1 läuft \textbf{ohne jedes Bauteil} -- nur mit Papier und Taschenrechner.}
+\subsection*{Darum geht es}
 
-\subsection*{Die Leitfrage}
+Ein Sensor liefert selten eine fertige Spannung -- meistens ändert er nur seinen
+\textbf{Widerstand}. Um daraus eine Spannung zu machen, baut man eine \textbf{Wheatstone-Brücke}:
+zwei Spannungsteiler nebeneinander, deren Abgriffe \textbf{A} und \textbf{B} man
+\emph{miteinander} vergleicht. Verglichen wird $U_D=U_B-U_A$.
 
-Ein Sensor liefert selten eine fertige Spannung. Meistens ändert er nur seinen
-\textbf{Widerstand} -- der PT1000 bei Wärme, der Dehnungsmessstreifen beim Verbiegen. Um daraus
-eine Spannung zu machen, baut man eine \textbf{Wheatstone-Brücke}: zwei Spannungsteiler
-nebeneinander, deren Abgriffe man \emph{miteinander} vergleicht.
-
-Auf diesem Blatt baut ihr genau diese Quelle -- und zwar \textbf{allein}, ohne Verstärker.
-Ihr messt nur mit dem Multimeter. Am Ende wisst ihr genau, welche Spannung hier das
-\emph{Signal} ist, wie groß sie ist und warum man sie nicht einfach so verstärken kann.
-Den Verstärker dazu baut ihr in AB\,10b.
-
-\subsection*{Teil 1 -- Die Brücke auf dem Papier}
-
-Die Schaltung: Zwei Zweige liegen parallel an \SI{5}{V}. Der \textbf{linke} Zweig besteht aus
-zwei gleichen \SI{10}{k\ohm}-Widerständen, sein Abgriff heißt \textbf{A}. Im \textbf{rechten}
-Zweig sitzt zwischen zwei \SI{10}{k\ohm}-Widerständen das \SI{470}{\ohm}-Poti; sein
-\textbf{Schleifer} heißt \textbf{B}. Verglichen wird $U_D=U_B-U_A$.
+Heute baut ihr nur diese Quelle -- \textbf{ohne} Verstärker, gemessen wird mit dem Multimeter.
+Der linke Zweig besteht aus zwei gleichen \SI{10}{k\ohm}-Widerständen (Abgriff \textbf{A}), im
+rechten sitzt zwischen zwei \SI{10}{k\ohm}-Widerständen das \SI{470}{\ohm}-Poti (Schleifer
+\textbf{B}). Den Verstärker dazu baut ihr in AB\,10b.
 
 \vspace{2pt}
 {\centering
-\scalebox{0.80}{%
+\scalebox{0.93}{%
 \begin{tikzpicture}[thick, font=\footnotesize]
-% gestrichelter Kasten um die Signalquelle
-\draw[dashed, gray, thin] (-2.1,-1.95) rectangle (4.75,4.7);
+\draw[dashed, gray, thin] (-2.1,-2.4) rectangle (4.75,4.7);
 \node[gray, anchor=north west, font=\scriptsize\itshape] at (-2.05,4.65) {Signalquelle};
-% Schienen
 \draw (0,4.0) -- (2.4,4.0);
 \draw (1.2,4.0) -- (1.2,4.25) node[anchor=south] {$+\SI{5}{V}$};
 \draw (0,-0.6) -- (2.4,-0.6);
 \draw (1.2,-0.6) -- (1.2,-1.25) node[ground]{};
-% linker Zweig
 \draw (0,4.0) to[R, l_=\SI{10}{k\ohm}] (0,2.4);
 \draw (0,2.4) -- (0,1.0);
 \draw (0,1.0) to[R, l_=\SI{10}{k\ohm}] (0,-0.6);
 \node[anchor=east] at (-0.12,1.95) {\textbf{A}};
 \fill (0,1.7) circle (1.6pt);
-% rechter Zweig mit Poti
 \draw (2.4,4.0) to[R=\SI{10}{k\ohm}] (2.4,2.6);
 \draw (2.4,2.6) to[R, l_=\SI{470}{\ohm}] (2.4,0.8);
 \draw (2.4,0.8) to[R=\SI{10}{k\ohm}] (2.4,-0.6);
 \draw[-{Latex[length=1.8mm]}] (3.7,1.7) -- (2.57,1.7);
 \node[anchor=south] at (3.35,1.8) {\textbf{B}};
-% B nach rechts heraus
 \draw (3.7,1.7) -- (4.1,1.7) -- (4.1,2.3) -- (6.8,2.3);
-% A unten herum nach rechts heraus
-\draw (0,1.7) -- (-1.7,1.7) -- (-1.7,-1.7) -- (4.6,-1.7) -- (4.6,0.7) -- (6.8,0.7);
-% Voltmeter U_D
+\draw (0,1.7) -- (-1.7,1.7) -- (-1.7,-2.1) -- (4.6,-2.1) -- (4.6,0.7) -- (6.8,0.7);
 \draw (5.6,2.3) to[rmeter, t=V] (5.6,0.7);
-\node[anchor=east] at (5.45,1.5) {$U_D$};
-% Austrittslabels
+\node[anchor=west] at (5.88,1.5) {$U_D$};
 \node[anchor=west, font=\scriptsize] at (6.85,2.3) {zu In$+$ (3) -- AB\,10b};
 \node[anchor=west, font=\scriptsize] at (6.85,0.7) {zu In$-$ (2) -- AB\,10b};
 \end{tikzpicture}}
 \par}
-\vspace{1pt}
+\vspace{2pt}
 
-\begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=3pt]
-\item Berechnet $U_A$ (gegen Masse). Begründet in einem Satz, warum dieser Wert sich beim
-Drehen am Poti \textbf{nicht} ändert.
+\subsection*{Teil 1 -- Erst rechnen}
 
-\item Der rechte Zweig: Berechnet seinen Gesamtwiderstand und den Strom, der durch ihn fließt.
-Wie groß ist die Spannung, die über dem \emph{ganzen} Poti liegt?
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt]
+\item Berechnet $U_A$ gegen Masse. Warum ändert sich dieser Wert beim Drehen am Poti
+\textbf{nicht}?
 
-\item Steht der Schleifer genau in der Mitte des Potis, ist $U_D=0$ -- die Brücke ist
-\textbf{abgeglichen}. Berechnet $U_D$ für die beiden \textbf{Anschläge} des Potis
-(Schleifer ganz oben, Schleifer ganz unten). Achtet auf das \textbf{Vorzeichen}.
-
-\item Wie groß ist $U_B$ gegen Masse am oberen Anschlag? Vergleicht diesen Wert mit $U_D$
-und notiert das Verhältnis der beiden Zahlen.
+\item Berechnet $U_D$ für die beiden \textbf{Anschläge} des Potis (Schleifer ganz oben, ganz
+unten). Achtet auf das \textbf{Vorzeichen}.
 \end{enumerate}
 
-\subsection*{Teil 2 -- Aufbauen und messen}
+\subsection*{Teil 2 -- Dann messen}
 
-Baut die Brücke auf ein \textbf{eigenes} Steckbrett (oder auf eine klar abgegrenzte Hälfte
-eures Brettes). Sie bleibt dort stehen -- in AB\,10b wird sie nicht umgebaut, sondern nur über
-zwei Drähte an den Verstärker angeschlossen. Markiert euch die Punkte \textbf{A} und
-\textbf{B} auf dem Brett.
+Baut die Brücke auf ein \textbf{eigenes} Steckbrett. Sie bleibt dort stehen -- in AB\,10b wird
+sie nicht umgebaut, sondern nur über zwei Drähte an den Verstärker angeschlossen. Markiert euch
+\textbf{A} und \textbf{B}. $U_D$ messt ihr im \si{mV}-Bereich direkt zwischen A und B, mit dem
+zweiten Multimeter die Potentiale \textbf{gegen Masse}.
 
-Stellt das Netzgerät auf \SI{5}{V} ein und prüft die Spannung \textbf{mit dem Multimeter},
-bevor die Schaltung dranhängt. $U_D$ messt ihr im \textbf{\si{mV}-Bereich} direkt zwischen
-A und B; mit dem zweiten Multimeter messt ihr die Potentiale \textbf{gegen Masse}.
-
-\begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=3pt, resume]
-\item \textbf{Nullabgleich:} Dreht das Poti so, dass $U_D$ so dicht wie möglich an \SI{0}{mV}
-liegt. Notiert, welchen kleinsten Wert ihr einstellen könnt -- und wie viel Drehwinkel ihr
-dafür ungefähr braucht.
-
-\item Nehmt ausgehend vom Abgleich fünf Potistellungen auf (zwei nach links, Mitte, zwei nach
-rechts) und messt jeweils alle drei Spannungen:
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
+\item \textbf{Nullabgleich:} Dreht das Poti, bis $U_D$ so dicht wie möglich an \SI{0}{mV} liegt.
+Nehmt dann zwei weitere Stellungen auf -- je einmal deutlich nach links und nach rechts:
 
 \vspace{2pt}
 {\centering
-\begin{tabular}{m{2.4cm} m{1.9cm} m{1.9cm} m{1.9cm} m{1.9cm} m{1.9cm}}
-\toprule
-Potistellung & 1 & 2 & 3 (abgegl.) & 4 & 5 \\
-\midrule
-$U_A$ in \si{V} & & & & & \\
-$U_B$ in \si{V} & & & & & \\
-$U_D$ in \si{mV} & & & & & \\
-\bottomrule
+\renewcommand{\arraystretch}{1.9}%
+\begin{tabular}{|>{\raggedright\arraybackslash}m{3.0cm}|m{2.7cm}|m{2.7cm}|m{2.7cm}|}
+\hline
+\textbf{Potistellung} & \centering links & \centering abgeglichen & \multicolumn{1}{c|}{rechts} \\
+\hline
+$U_A$ in \si{V} & & & \\
+\hline
+$U_B$ in \si{V} & & & \\
+\hline
+$U_D$ in \si{mV} & & & \\
+\hline
 \end{tabular}
 \par}
-\vspace{1pt}
+\vspace{2pt}
 
-\item Dreht das Poti bis an \textbf{beide Anschläge} und notiert das größte positive und das
-größte negative $U_D$. Vergleicht mit eurer Rechnung aus Aufgabe 3: Abweichung in Prozent.
+\item Dreht bis an \textbf{beide Anschläge} und notiert das größte positive und das größte
+negative $U_D$. Vergleicht mit eurer Rechnung aus Aufgabe 2.
 
-\item Schaut eure Tabelle an: Welche der drei Zeilen ändert sich \textbf{stark}, welche
-\textbf{kaum}, welche \textbf{gar nicht}? Formuliert daraus einen Satz darüber, was an dieser
-Quelle die \emph{Information} trägt und was nur ein konstanter Sockel ist.
+\item Schaut die Tabelle an: Welche Zeile ändert sich \textbf{stark}, welche \textbf{kaum}?
+Schreibt einen Satz darüber, was hier die \emph{Information} trägt und was nur ein konstanter
+Sockel ist.
 \end{enumerate}
 
-\subsection*{Teil 3 -- Warum das nicht jeder Verstärker kann}
+\subsection*{Teil 3 -- Was der Verstärker verstärken muss}
 
-\begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=3pt, resume]
-\item \textbf{Gedankenexperiment:} Stellt euch einen gewöhnlichen Verstärker vor, der eine
-Spannung \emph{gegen Masse} 50-fach verstärkt, und ihr hängt ihn an den Punkt B. Welche
-Ausgangsspannung käme heraus? Was bedeutet dieses Ergebnis für die Frage, ob man so das
-Sensorsignal messen kann?
-
-\item Was muss der Verstärker also tatsächlich verstärken? Benennt die Spannung genau -- mit
-den Buchstaben aus dem Schaltbild -- und sagt, welcher der beiden Drähte später an
-\texttt{In+} und welcher an \texttt{In$-$} gehört.
-
-\item Welche Spannung liegt an \textbf{beiden} Eingängen gemeinsam an (gegen Masse)? Diese
-Spannung heißt \textbf{Gleichtaktspannung}. Gibt euren Messwert an und sagt, wovon er abhängt
--- vom Poti oder von der Versorgungsspannung der Brücke?
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
+\item Ein gewöhnlicher Verstärker würde die Spannung am Punkt B \emph{gegen Masse} verstärken,
+sagen wir 50-fach. Rechnet aus, was dabei herauskäme. Benennt dann die Spannung, auf die es
+wirklich ankommt, und sagt, welcher Draht später an \texttt{In+} und welcher an \texttt{In$-$}
+gehört.
 \end{enumerate}
 
 \subsection*{Zusatzaufgabe}
 
-\begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=3pt, resume]
-\item \textbf{Die Quelle ist nicht beliebig stark.} Stellt die Brücke auf ein deutlich von Null
-verschiedenes $U_D$ ein und notiert den Wert. Steckt dann einen \SI{10}{k\ohm}-Widerstand
-\emph{zwischen} A und B und messt $U_D$ erneut. Erklärt die Beobachtung, indem ihr den
-Innenwiderstand der Quelle an den Punkten A und B abschätzt (welche Widerstände liegen von
-dort aus gesehen parallel?). Welche Forderung folgt daraus an den Eingang des Verstärkers --
-und warum verfälscht das Multimeter die Messung praktisch nicht?
-
-\item Erhöht die Versorgung der Brücke von \SI{5}{V} auf \SI{10}{V} und wiederholt die beiden
-Anschlag-Messungen aus Aufgabe 7. Was passiert mit $U_D$, was mit der Gleichtaktspannung?
-Nennt einen Vorteil und einen Nachteil einer höheren Brückenspannung.
+\begin{enumerate}[leftmargin=2em, itemsep=3pt, topsep=3pt, resume]
+\item \textbf{Die Quelle ist nicht beliebig stark.} Stellt ein deutlich von Null verschiedenes
+$U_D$ ein und notiert es. Steckt dann einen \SI{10}{k\ohm}-Widerstand \emph{zwischen} A und B
+und messt erneut. Erklärt die Beobachtung über den Innenwiderstand der Quelle an A und B.
+Welche Forderung folgt daraus an den Eingang des Verstärkers?
 \end{enumerate}
+
+\vspace{6pt}
+\subsection*{Platz für Rechnungen und Notizen}
+\vspace{2pt}
+\begin{tikzpicture}
+\draw[gray!55, thin, step=5mm] (0,0) grid (16.98,10.2);
+\end{tikzpicture}
 
 \end{document}

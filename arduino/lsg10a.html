@@ -86,273 +86,125 @@
 <tr><td>Innenwiderstand an B (Mitte)</td><td>10,235 k&Omega; &#8741; 10,235 k&Omega;</td><td>5,12 k&Omega;</td></tr>
 </table>
 
-<h2>Teil 1 &mdash; Die Brücke auf dem Papier</h2>
+<h2>Teil 1 &mdash; Erst rechnen</h2>
 
-<h3>Aufgabe 1: U<sub>A</sub> gegen Masse</h3>
+<h3>Aufgabe 1: U<sub>A</sub> gegen Masse &mdash; und warum das Poti daran nichts ändert</h3>
 <div class="code-block">U_A = 5,00 V &middot; 10 k&Omega; / (10 k&Omega; + 10 k&Omega;) = 5,00 V &middot; 0,5 = 2,500 V</div>
-<p>Der linke Zweig ist ein gewöhnlicher Spannungsteiler aus zwei gleichen Widerständen, also
-liegt sein Abgriff genau in der Mitte.</p>
-<p><strong>Warum sich das beim Drehen nicht ändert:</strong> Das Poti sitzt im
-<em>rechten</em> Zweig; der linke Zweig ist mit ihm nur über die beiden gemeinsamen Schienen
-(+5&nbsp;V und Masse) verbunden, und diese Potentiale gibt das Netzgerät starr vor. Im linken
-Zweig steckt kein einziges Bauteil, das sich beim Drehen verändert &mdash; A ist also der
-<strong>feste Bezugspunkt</strong> der Brücke.</p>
+<div class="info">Der linke Zweig ist ein <strong>eigener, geschlossener Spannungsteiler</strong>
+aus zwei gleichen Widerständen. Er hängt an +5&nbsp;V und an Masse &mdash; und sonst an nichts.
+Das Poti sitzt im <strong>rechten</strong> Zweig; zwischen den beiden Zweigen fließt kein Strom,
+solange man nur hochohmig (Multimeter, Verstärkereingang) dazwischen misst. Deshalb ist A ein
+<strong>fester Bezugspunkt</strong> bei 2,500&nbsp;V, mit dem man B vergleicht. Genau das macht
+die Brücke brauchbar: eine Hälfte liegt still, die andere wird vom Sensor bewegt.</div>
 
-<h3>Aufgabe 2: Der rechte Zweig &mdash; Widerstand, Strom, Potispannung</h3>
+<h3>Aufgabe 2: U<sub>D</sub> an den beiden Anschlägen</h3>
+<p>Zuerst der rechte Zweig als Ganzes:</p>
 <div class="code-block">R_rechts = 10 k&Omega; + 470 &Omega; + 10 k&Omega; = 20,470 k&Omega;
+I        = 5,00 V / 20,470 k&Omega; = 244,3 µA
+U_Poti   = 244,3 µA &middot; 470 &Omega; = 114,8 mV</div>
+<p>Über dem ganzen Poti liegen also nur <strong>114,8 mV</strong>. Der Schleifer B wandert
+zwischen den beiden Poti-Enden:</p>
+<div class="code-block"><span class="cm">// Schleifer ganz oben (B am oberen Potiende)</span>
+U_B = 5,00 V &minus; 244,3 µA &middot; 10 k&Omega; = 5,000 V &minus; 2,443 V = 2,557 V
+U_D = U_B &minus; U_A = 2,557 V &minus; 2,500 V = <strong>+57,4 mV</strong>
 
-I = U / R = 5,00 V / 20 470 &Omega; = 244,3 µA
+<span class="cm">// Schleifer ganz unten (B am unteren Potiende)</span>
+U_B = 244,3 µA &middot; 10 k&Omega; = 2,443 V
+U_D = U_B &minus; U_A = 2,443 V &minus; 2,500 V = <strong>&minus;57,4 mV</strong></div>
+<div class="info"><strong>Das Vorzeichen ist die halbe Information.</strong> U<sub>D</sub> läuft
+symmetrisch um Null, von &minus;57,4&nbsp;mV über 0 bis +57,4&nbsp;mV; der Gesamthub ist die
+volle Potispannung von 114,8&nbsp;mV. Bei einem echten Sensor würde das Vorzeichen sagen, ob die
+Wägezelle gedrückt oder gezogen wird, ob es wärmer oder kälter geworden ist. Ein Verstärker, der
+nur Beträge liefert, wirft diese Hälfte der Information weg.</div>
 
-U_Poti = I &middot; R_Poti = 244,3 µA &middot; 470 &Omega; = 114,8 mV</div>
-<p>Über dem <em>ganzen</em> Poti liegen also nur knapp 115&nbsp;mV &mdash; das sind 2,3 % der
-Versorgungsspannung, denn genau diesen Anteil hat das Poti am Gesamtwiderstand des Zweiges
-(470 &Omega; / 20&thinsp;470 &Omega; = 0,0230).</p>
-<div class="info"><strong>Das ist der eigentliche Konstruktionstrick dieses Blattes:</strong>
-Die beiden 10-k&Omega;-Widerstände sind nicht Dekoration, sondern <strong>Vorwiderstände</strong>,
-die das Poti auf einen winzigen Spannungsbereich herunterbremsen. Ohne sie läge das Poti direkt
-an 5&nbsp;V und man könnte U<sub>D</sub> um Volt verstellen &mdash; dann bräuchte man keinen
-Instrumentenverstärker. So aber verhält sich das Poti wie ein echter Sensor, der seinen
-Widerstand nur um wenige Prozent ändert.</div>
+<h2>Teil 2 &mdash; Dann messen</h2>
 
-<h3>Aufgabe 3: U<sub>D</sub> an den beiden Anschlägen</h3>
-<p>Der Schleifer teilt den rechten Zweig. Steht er <strong>ganz oben</strong>, liegt das
-komplette Poti unterhalb von B, zur Masse hin zählen also 10&nbsp;k&Omega; + 470&nbsp;&Omega;:</p>
-<div class="code-block">oberer Anschlag:
-U_B = 5,00 V &middot; 10,470 k&Omega; / 20,470 k&Omega; = 2,5574 V
-U_D = U_B &minus; U_A = 2,5574 V &minus; 2,5000 V = <strong>+57,4 mV</strong>
-
-unterer Anschlag:
-U_B = 5,00 V &middot; 10,000 k&Omega; / 20,470 k&Omega; = 2,4426 V
-U_D = U_B &minus; U_A = 2,4426 V &minus; 2,5000 V = <strong>&minus;57,4 mV</strong></div>
-<p>Der Hub ist also <strong>&plusmn;57,4&nbsp;mV</strong> &mdash; und das ist genau die
-<strong>halbe</strong> Potispannung aus Aufgabe 2 (114,8&nbsp;mV / 2). Der Grund: Die Mitte des
-Potis ist der Nullpunkt des Vergleichs. Von dort aus kann der Schleifer nur eine halbe
-Potistrecke nach oben und eine halbe nach unten wandern.</p>
-<div class="warn"><strong>Auf das Vorzeichen achten:</strong> U<sub>D</sub> ist als
-U<sub>B</sub> &minus; U<sub>A</sub> definiert, nicht als Betrag. Oben ist B
-<em>positiver</em> als A, unten <em>negativer</em>. Das Vorzeichen ist keine Formsache &mdash;
-es sagt, in welche Richtung der Sensor ausgelenkt ist, und es entscheidet in AB&nbsp;10b
-darüber, ob der Verstärkerausgang nach oben oder nach unten geht.</div>
-
-<h3>Aufgabe 4: U<sub>B</sub> gegen Masse im Vergleich zu U<sub>D</sub></h3>
+<h3>Aufgabe 3: Nullabgleich und drei Potistellungen</h3>
+<div class="warn"><strong>Reihenfolge beim Abgleich:</strong> erst Multimeter auf den
+mV-Bereich stellen, <em>dann</em> drehen. Im 20-V-Bereich seht ihr nur &bdquo;0,0&ldquo; und
+dreht ins Leere. Der Nullpunkt ist sehr spitz &mdash; ein paar Grad am Knopf sind schon einige
+Millivolt.</div>
+<p>Richtwerte einer gelungenen Messung (eure Zahlen dürfen abweichen):</p>
 <table>
-<tr><th>Größe (oberer Anschlag)</th><th>Wert</th></tr>
-<tr><td>U<sub>B</sub> gegen Masse</td><td>2,5574 V</td></tr>
-<tr><td>U<sub>D</sub> = U<sub>B</sub> &minus; U<sub>A</sub></td><td>0,0574 V</td></tr>
-<tr><td>Verhältnis U<sub>B</sub> / U<sub>D</sub></td><td>2,5574 / 0,0574 = <strong>ca. 45</strong></td></tr>
+<tr><th>Potistellung</th><th>links</th><th>abgeglichen</th><th>rechts</th></tr>
+<tr><td>U<sub>A</sub> in V</td><td>2,500</td><td>2,500</td><td>2,500</td></tr>
+<tr><td>U<sub>B</sub> in V</td><td>2,470</td><td>2,500</td><td>2,530</td></tr>
+<tr><td>U<sub>D</sub> in mV</td><td>&minus;30</td><td>0,2</td><td>+30</td></tr>
 </table>
-<p>Die Spannung gegen Masse ist also etwa <strong>45-mal größer</strong> als die Spannung, auf
-die es ankommt. Anders gesagt: Von den 2,5574&nbsp;V, die ein Voltmeter an B gegen Masse
-anzeigt, sind nur 2,2 % Nutzsignal; die übrigen 97,8 % sind ein konstanter Sockel, der auch
-dann da ist, wenn sich am Sensor gar nichts tut.</p>
-<div class="info"><strong>Merksatz:</strong> Die Brücke macht aus einer Widerstandsänderung eine
-Spannung &mdash; aber sie liefert sie <em>nicht</em> gegen Masse, sondern nur als
-<strong>Differenz zweier fast gleicher Potentiale</strong>. Das ganze Blatt 10b beschäftigt
-sich mit den Folgen dieses einen Satzes.</div>
+<div class="info">Dass man U<sub>D</sub> nicht auf exakt 0,0&nbsp;mV bringt, sondern auf ein
+paar Zehntel Millivolt, ist <strong>kein Fehler</strong>: die vier 10-k&Omega;-Widerstände haben
+Fertigungstoleranz (meist 1&nbsp;%, also bis 100&nbsp;&Omega; Unterschied), und das Poti kann nur
+114,8&nbsp;mV Hub nachstellen. Wer den Abgleich gar nicht erreicht, hat vermutlich zwei
+Widerstände vertauscht &mdash; dann liegt der nötige Abgleich außerhalb des Potibereichs.</div>
 
-<h2>Teil 2 &mdash; Aufbauen und messen</h2>
+<h3>Aufgabe 4: Beide Anschläge, Vergleich mit der Rechnung</h3>
+<div class="code-block">gemessen:  U_D,max &asymp; +56 mV   /   U_D,min &asymp; &minus;58 mV
+gerechnet: U_D,max  =  +57,4 mV   /   U_D,min  =  &minus;57,4 mV</div>
+<div class="info">Typisch sind Abweichungen von einigen Prozent, und die beiden Anschläge sind
+meist <strong>nicht ganz symmetrisch</strong>. Gründe: die Widerstandstoleranz verschiebt den
+elektrischen Nullpunkt gegen die Potimitte, die Netzgerätspannung ist nicht genau 5,00&nbsp;V,
+und das Poti hat selbst Toleranz (470&nbsp;&Omega; &plusmn;20&nbsp;% sind nicht unüblich). Die
+Rechnung sagt die <strong>Größenordnung</strong> richtig vorher &mdash; und das ist, was man von
+ihr braucht: man weiß vorher, dass man Millivolt erwartet und nicht Volt.</div>
 
-<h3>Aufgabe 5: Nullabgleich</h3>
-<p><strong>Dieser Wert streut von Aufbau zu Aufbau &mdash; hier nur Richtwerte.</strong> Mit
-einem gewöhnlichen einfachen Drehpoti erreicht man typisch einen Restwert von
-<strong>einigen Zehntel Millivolt bis wenige Millivolt</strong> (Größenordnung 0,1 &hellip;
-2&nbsp;mV), also unter 5 % des Hubs.</p>
-<p>Warum nicht genau 0? Drei Gründe, alle real:</p>
-<ul style="margin:0.6rem 0 0.6rem 1.4rem">
-  <li>Die beiden 10-k&Omega;-Widerstände sind nicht exakt gleich (&plusmn;1 % oder &plusmn;5 %
-  Toleranz). Schon 1 % Unterschied verschiebt U<sub>A</sub> um rund 12&nbsp;mV &mdash; das ist
-  mehr als der halbe Hub und muss vom Poti ausgeglichen werden.</li>
-  <li>Die <strong>mechanische Auflösung</strong> des Potis: Der Schleifer springt über die
-  Widerstandsbahn, es gibt eine kleinste wirksame Drehbewegung.</li>
-  <li>Das Multimeter selbst hat im mV-Bereich eine Auflösung von 0,1&nbsp;mV und einen eigenen
-  kleinen Offset.</li>
+<h3>Aufgabe 5: Welche Zeile ändert sich, welche nicht</h3>
+<div class="info">
+<p><strong>U<sub>A</sub> ändert sich überhaupt nicht</strong> (2,500&nbsp;V in allen Spalten),
+<strong>U<sub>B</sub> kaum</strong> (ein paar Dutzend Millivolt auf 2,5&nbsp;V, also etwa
+1&nbsp;%), <strong>U<sub>D</sub> dagegen vollständig</strong> &mdash; es wechselt sogar das
+Vorzeichen.</p>
+<p>Formuliert als Satz: <em>Die Information steckt ausschließlich in der Differenz
+U<sub>D</sub> = U<sub>B</sub> &minus; U<sub>A</sub>. Die 2,5&nbsp;V, die beide Abgriffe gemeinsam
+haben, sind ein konstanter Sockel (die</em> Gleichtaktspannung<em>) und tragen keine
+Information.</em></p>
+</div>
+<div class="warn"><strong>Das ist der Satz, auf dem AB 10b aufbaut.</strong> Ein Verstärker für
+diese Quelle muss die Differenz verstärken und den Sockel wegwerfen. Genau das ist ein
+<strong>Instrumentenverstärker</strong>.</div>
+
+<h2>Teil 3 &mdash; Was der Verstärker verstärken muss</h2>
+
+<h3>Aufgabe 6: 50&times; die Spannung an B &mdash; und was stattdessen zählt</h3>
+<div class="code-block">50 &middot; U_B = 50 &middot; 2,5 V = <strong>125 V</strong>   &larr; unmöglich, die Versorgung ist 5 V
+50 &middot; U_D = 50 &middot; 57,4 mV = <strong>2,87 V</strong>   &larr; passt bequem in die Versorgung</div>
+<div class="info">
+<p>Ein gewöhnlicher Verstärker, der B <em>gegen Masse</em> verstärkt, würde sofort in die
+Begrenzung laufen und dort kleben &mdash; und das Nutzsignal von 57&nbsp;mV wäre in den
+125&nbsp;V ohnehin nur ein halbes Prozent.</p>
+<p>Es kommt also auf die <strong>Differenzspannung U<sub>D</sub> = U<sub>B</sub> &minus;
+U<sub>A</sub></strong> an. Anschluss am AD620:</p>
+<ul style="margin-left:1.4rem">
+<li><strong>In+</strong> (Pin 3) &rarr; Punkt <strong>B</strong>, der Schleifer des Potis</li>
+<li><strong>In&minus;</strong> (Pin 2) &rarr; Punkt <strong>A</strong>, der feste Abgriff</li>
 </ul>
-<p><strong>Drehwinkel:</strong> Der volle Bereich eines Drehpotis sind etwa 270&deg; für die
-gesamten &plusmn;57,4&nbsp;mV, also rund <strong>0,43&nbsp;mV pro Grad</strong>. Um von einem
-beliebigen Anfangswert in die Nähe von 0 zu kommen, braucht man oft fast eine halbe
-Umdrehung; die <em>letzten</em> Millivolt kosten dann nur noch wenige Grad &mdash; und genau
-darum ist der Abgleich fummelig.</p>
-<div class="info"><strong>Nebenbei gelernt:</strong> Dass die Widerstandstoleranz den Nullpunkt
-um mehr als den halben Messbereich verschieben kann, ist der Grund, warum in echten
-Sensorbrücken fast immer ein Abgleichpoti steckt. Es korrigiert keinen Messfehler, sondern die
-<em>Bauteilstreuung</em>.</div>
+<p>Mit dieser Zuordnung bedeutet ein positives U<sub>out</sub>, dass B über A liegt &mdash; das
+Vorzeichen bleibt erhalten. Vertauscht man die beiden Drähte, läuft der Ausgang in die falsche
+Richtung; die Schaltung funktioniert, zeigt aber das Gegenteil an.</p>
+</div>
 
-<h3>Aufgabe 6: Messreihe über fünf Potistellungen</h3>
-<p><strong>Beispielwerte &mdash; eure Tabelle sieht anders aus, das Muster ist aber dasselbe:</strong></p>
-<table>
-<tr><th>Potistellung</th><th>1</th><th>2</th><th>3 (abgegl.)</th><th>4</th><th>5</th></tr>
-<tr><td>U<sub>A</sub> in V</td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td><td>2,500</td></tr>
-<tr><td>U<sub>B</sub> in V</td><td>2,451</td><td>2,476</td><td>2,500</td><td>2,525</td><td>2,551</td></tr>
-<tr><td>U<sub>D</sub> in mV</td><td>&minus;49</td><td>&minus;24</td><td>0,3</td><td>+25</td><td>+51</td></tr>
-</table>
-<p>Die Zahlen sind konsistent: U<sub>D</sub> ist immer (U<sub>B</sub> &minus; U<sub>A</sub>),
-und alle Werte bleiben innerhalb der gerechneten Grenzen &plusmn;57,4&nbsp;mV.</p>
-<div class="warn"><strong>Messtechnischer Hinweis:</strong> U<sub>D</sub> muss
-<strong>direkt zwischen A und B</strong> im mV-Bereich gemessen werden, nicht als Differenz
-zweier Masse-Messungen. Rechnerisch käme dasselbe heraus &mdash; aber 2,551 V &minus; 2,500 V
-auf einem Display mit drei Nachkommastellen heißt: zwei Werte mit je 1&nbsp;mV Unsicherheit
-voneinander abziehen, um 51&nbsp;mV zu bestimmen. Die direkte Messung nutzt stattdessen den
-feinsten Bereich des Geräts. Das ist in klein genau derselbe Gedanke wie der
-Instrumentenverstärker in groß.</div>
+<h2>Zusatzaufgabe</h2>
 
-<h3>Aufgabe 7: Beide Anschläge, Vergleich mit der Rechnung</h3>
-<p>Typische Messwerte: <strong>ca. +56&nbsp;mV</strong> und <strong>ca. &minus;58&nbsp;mV</strong>
-gegenüber den gerechneten &plusmn;57,4&nbsp;mV.</p>
-<div class="code-block">Abweichung = (Messwert &minus; Rechenwert) / Rechenwert &middot; 100 %
-Beispiel: (56,0 &minus; 57,4) / 57,4 &middot; 100 % = &minus;2,4 %</div>
-<p>Abweichungen von <strong>wenigen Prozent sind normal und erwartet</strong>, nicht etwa ein
-Fehler. Ursachen:</p>
-<ul style="margin:0.6rem 0 0.6rem 1.4rem">
-  <li>Toleranz der 10-k&Omega;-Widerstände und des Potis (Potis haben oft &plusmn;20 % auf den
-  Nennwert! Ein 470-&Omega;-Poti mit 450 &Omega; liefert nur &plusmn;55&nbsp;mV).</li>
-  <li>Die Versorgung ist nicht genau 5,000 V &mdash; U<sub>D</sub> ist dazu streng proportional.</li>
-  <li>Die beiden Anschlagswerte sind meist nicht exakt symmetrisch, weil der Nullpunkt
-  (Aufgabe 5) nicht exakt in der Potimitte liegt. Die <strong>Summe</strong> der Betragswerte
-  ist trotzdem nahe 114,8&nbsp;mV &mdash; das ist der bessere Prüfwert.</li>
-</ul>
+<h3>Aufgabe 7: 10 k&Omega; zwischen A und B &mdash; der Innenwiderstand der Quelle</h3>
+<div class="code-block"><span class="cm">// Innenwiderstand, von A bzw. B aus gesehen (Quelle abgeschaltet gedacht)</span>
+R_i,A = 10 k&Omega; &#8741; 10 k&Omega; = 5,00 k&Omega;
+R_i,B &asymp; 10,2 k&Omega; &#8741; 10,2 k&Omega; &asymp; 5,1 k&Omega;
+R_i,ges = R_i,A + R_i,B &asymp; <strong>10,1 k&Omega;</strong>  <span class="cm">(zwischen A und B)</span>
 
-<h3>Aufgabe 8: Welche Zeile ändert sich &mdash; und was trägt die Information?</h3>
-<table>
-<tr><th>Zeile</th><th>Verhalten</th><th>Spanne über die ganze Reihe</th></tr>
-<tr><td>U<sub>A</sub></td><td><strong>gar nicht</strong></td><td>0 mV (konstant 2,500 V)</td></tr>
-<tr><td>U<sub>B</sub></td><td><strong>kaum</strong> &mdash; nur in der dritten Nachkommastelle</td><td>ca. 100 mV auf 2,5 V, also 4 %</td></tr>
-<tr><td>U<sub>D</sub></td><td><strong>stark</strong> &mdash; über die gesamte Anzeige, mit Vorzeichenwechsel</td><td>&minus;57 mV &hellip; +57 mV, also 100 % des Bereichs</td></tr>
-</table>
-<div class="info"><strong>Der Satz, auf den das Blatt hinausläuft:</strong> Die Information steckt
-<strong>allein in der Differenz U<sub>D</sub> = U<sub>B</sub> &minus; U<sub>A</sub></strong>.
-Die 2,5&nbsp;V, die beide Eingänge gemeinsam haben, sind ein <strong>konstanter Sockel</strong>
-(Gleichtakt) ohne jeden Informationsgehalt &mdash; er ist bei jeder Potistellung gleich und
-verschwindet beim Subtrahieren restlos. Ein Messgerät, das diesen Sockel mitverarbeitet,
-verschwendet seinen gesamten Bereich auf eine Zahl, die man längst kennt.</div>
-
-<h2>Teil 3 &mdash; Warum das nicht jeder Verstärker kann</h2>
-
-<h3>Aufgabe 9: Gedankenexperiment &mdash; 50-fach gegen Masse</h3>
-<div class="code-block">U_aus = 50 &middot; U_B = 50 &middot; 2,5574 V = <strong>127,9 V</strong>
-(und selbst in der Mitte: 50 &middot; 2,500 V = 125 V)</div>
-<p>Rund <strong>125&nbsp;V</strong> &mdash; aus einem Verstärker, der selbst nur an 5&nbsp;V
-hängt. Das ist physikalisch unmöglich: <strong>kein Verstärker kann mehr ausgeben, als seine
-Versorgung hergibt.</strong> Der Ausgang geht sofort in die <strong>Sättigung</strong> und
-klemmt an der oberen Schiene, also bei knapp 5&nbsp;V &mdash; und zwar bei
-<em>jeder</em> Potistellung gleich.</p>
-<p><strong>Was das für die Messung bedeutet:</strong> Das Ergebnis ist nicht nur zu groß, es ist
-völlig <strong>unbrauchbar</strong>. Am Ausgang wäre nichts weiter zu sehen als eine
-konstante, festgeklemmte Spannung. Das Nutzsignal von wenigen Millivolt wäre im Ergebnis
-<strong>gar nicht zu erkennen</strong> &mdash; es ist unter dem 45-mal größeren Sockel
-begraben, und der hat den Verstärker bereits an seine Grenze gefahren.</p>
-<div class="warn"><strong>Das Problem bleibt auch bei kleinerem G:</strong> Wählt man G so klein,
-dass der Ausgang nicht klemmt (hier höchstens G&nbsp;=&nbsp;1,5), dann ist auch das Nutzsignal
-nur 1,5-fach verstärkt &mdash; man hat nichts gewonnen. <strong>Gegen Masse zu verstärken
-funktioniert bei einer Brücke grundsätzlich nicht</strong>, egal welches G man nimmt. Nicht die
-Verstärkung ist falsch gewählt, sondern die <em>gemessene Größe</em>.</div>
-
-<h3>Aufgabe 10: Was wirklich verstärkt werden muss</h3>
-<p>Verstärkt werden muss die <strong>Differenzspannung</strong></p>
-<div class="code-block">U_D = U_B &minus; U_A</div>
-<p>also die Spannung <em>zwischen</em> den Punkten A und B &mdash; und
-<strong>nicht</strong> U<sub>B</sub> oder U<sub>A</sub> gegen Masse. Der gemeinsame Sockel von
-2,5&nbsp;V muss dabei <strong>unterdrückt</strong> werden; die Fähigkeit dazu heißt
-<strong>Gleichtaktunterdrückung</strong> (englisch <em>CMRR</em>, Common Mode Rejection Ratio)
-und ist die zentrale Eigenschaft eines Instrumentenverstärkers.</p>
-<table>
-<tr><th>Draht</th><th>gehört an</th><th>Begründung</th></tr>
-<tr><td>Punkt <strong>B</strong> (Potischleifer)</td><td><code>In+</code>, Pin 3</td><td>das <em>veränderliche</em> Potential</td></tr>
-<tr><td>Punkt <strong>A</strong> (fester Teiler)</td><td><code>In&minus;</code>, Pin 2</td><td>der <em>feste</em> Bezug</td></tr>
-</table>
-<p>Nur in dieser Reihenfolge ist U<sub>out</sub> &minus; U<sub>REF</sub> positiv, wenn der
-Schleifer nach oben wandert. Vertauscht man die Drähte, läuft die Kennlinie seitenverkehrt
-(negative Steigung) &mdash; messen kann man damit auch, aber jede Vorzeichenüberlegung aus
-Aufgabe 3 steht dann auf dem Kopf.</p>
-
-<h3>Aufgabe 11: Die Gleichtaktspannung</h3>
-<p>An <strong>beiden</strong> Eingängen liegen gegen Masse jeweils ungefähr
-<strong>2,5&nbsp;V</strong> &mdash; genauer: der Mittelwert aus U<sub>A</sub> und
-U<sub>B</sub>, der selbst am Anschlag höchstens 2,5287&nbsp;V erreicht.</p>
-<div class="code-block">U_Gleichtakt = (U_A + U_B) / 2
-Mitte:            (2,5000 + 2,5000)/2 = 2,5000 V
-oberer Anschlag:  (2,5000 + 2,5574)/2 = 2,5287 V
-unterer Anschlag: (2,5000 + 2,4426)/2 = 2,4713 V</div>
-<p><strong>Wovon er abhängt:</strong> praktisch <strong>nur von der Versorgungsspannung der
-Brücke</strong>, nicht vom Poti. Über den gesamten Drehbereich wandert der Gleichtakt um nur
-&plusmn;29&nbsp;mV, also um ein Prozent. Verdoppelt man dagegen die Brückenspannung, verdoppelt
-sich der Gleichtakt sofort mit (Aufgabe 13). Die saubere Begründung: Beide Zweige sind
-Spannungsteiler an derselben Versorgung, und beide teilen etwa im Verhältnis 1:1 &mdash; also
-liegt der Gleichtakt bei etwa der <strong>halben Brückenspannung</strong>.</p>
-<div class="info"><strong>Warum das praktisch wichtig ist:</strong> Der Gleichtakt entscheidet, ob
-der Verstärker die Spannung an seinen Eingängen überhaupt <em>sieht</em>. Jeder Verstärker hat
-einen zulässigen Eingangs-Gleichtaktbereich; liegt der Sockel außerhalb, hilft die beste
-Gleichtaktunterdrückung nichts. Genau das wird in AB&nbsp;10b, Aufgabe 4 geprüft &mdash; und
-dort passen die 2,5&nbsp;V in beide Versorgungsvarianten.</div>
-
-<h2>Zusatzaufgaben</h2>
-
-<h3>Aufgabe 12: Die Quelle ist nicht beliebig stark (Belastung mit 10 k&Omega;)</h3>
-<p><strong>Beobachtung:</strong> U<sub>D</sub> bricht auf <strong>knapp die Hälfte</strong> ein,
-sobald der 10-k&Omega;-Widerstand zwischen A und B steckt. Aus z.&nbsp;B. 50&nbsp;mV werden
-etwa 25&nbsp;mV.</p>
-<p><strong>Die Erklärung über den Innenwiderstand (Thévenin).</strong> Von A aus nach außen
-gesehen liegen der obere und der untere 10-k&Omega;-Widerstand <em>parallel</em> &mdash; denn
-beide führen zu einem starren Potential (+5&nbsp;V bzw. Masse), und für den Innenwiderstand
-zählt nur der Weg dorthin:</p>
-<div class="code-block">R_A = 10 k&Omega; &#8741; 10 k&Omega; = <strong>5,00 k&Omega;</strong>
-
-R_B (Mittelstellung, je halbes Poti = 235 &Omega; in Reihe):
-R_B = (10 k&Omega; + 235 &Omega;) &#8741; (10 k&Omega; + 235 &Omega;) = <strong>5,12 k&Omega;</strong></div>
-<p>Die Quelle ist also an beiden Eingängen praktisch <strong>symmetrisch, rund
-5&nbsp;k&Omega;</strong>. Der Lastwiderstand bildet mit diesen beiden Innenwiderständen in
-Reihe einen Spannungsteiler:</p>
-<div class="code-block">U_D,belastet / U_D,leer = R_L / (R_L + R_A + R_B)
-                        = 10,00 k&Omega; / (10,00 + 5,00 + 5,12) k&Omega;
-                        = 10,00 / 20,12 = <strong>0,497</strong>   (also &minus;50 %)</div>
-<p><strong>Das Multimeter dagegen</strong> hat einen Eingangswiderstand von typisch
-10&nbsp;M&Omega;:</p>
-<div class="code-block">10 M&Omega; / (10 M&Omega; + 10,12 k&Omega;) = <strong>0,9990</strong>   (also &minus;0,1 %)</div>
-<p>Das ist eine Verfälschung von einem Promille &mdash; bei 57&nbsp;mV sind das 0,06&nbsp;mV und
-damit <strong>unterhalb der Anzeigeauflösung</strong>. Die Messung ist praktisch unbelastet,
-deshalb durfte man in Teil 2 überhaupt trauen, was das Display zeigte.</p>
-<div class="info"><strong>Die Forderung an den Verstärker:</strong> Sein Eingang muss
-<strong>hochohmig</strong> sein &mdash; mindestens hundertmal, besser tausendmal mehr als die
-5&nbsp;k&Omega; der Quelle. Der AD620 erfüllt das mit Komfort: typisch
-<strong>10&nbsp;G&Omega;</strong> Eingangswiderstand, also eine Million Mal mehr als die Quelle.
-Damit ist die Belastung völlig bedeutungslos. <strong>Das ist der Grund, warum man keinen
-einfachen Spannungsteiler-Verstärker nehmen darf</strong>, sondern einen echten
-Instrumentenverstärker: nicht nur wegen der Differenzbildung, sondern auch wegen der
-Eingangsimpedanz.</div>
-
-<h3>Aufgabe 13: Brückenspannung von 5 V auf 10 V erhöhen</h3>
-<table>
-<tr><th>Größe</th><th>bei 5 V</th><th>bei 10 V</th><th>Faktor</th></tr>
-<tr><td>U<sub>D</sub> an den Anschlägen</td><td>&plusmn;57,4 mV</td><td><strong>&plusmn;114,8 mV</strong></td><td>&times;2</td></tr>
-<tr><td>Gleichtaktspannung</td><td>ca. 2,5 V</td><td><strong>ca. 5,0 V</strong></td><td>&times;2</td></tr>
-<tr><td>Strom je Zweig</td><td>244,3 µA / 250 µA</td><td>488,5 µA / 500 µA</td><td>&times;2</td></tr>
-<tr><td>Verlustleistung der Brücke</td><td>2,5 mW</td><td><strong>9,9 mW</strong></td><td>&times;4</td></tr>
-</table>
-<p><strong>Beide</strong> Spannungen verdoppeln sich, und zwar exakt &mdash; U<sub>D</sub> und der
-Gleichtakt sind der Brückenspannung streng proportional. Die Verlustleistung steigt
-quadratisch, weil Spannung <em>und</em> Strom zunehmen (P = U²/R).</p>
-<p><strong>Vorteil:</strong> Das Nutzsignal ist doppelt so groß. Rauschen, Thermospannungen und
-der Offset des Verstärkers bleiben dagegen gleich &mdash; also verdoppelt sich das
-<strong>Verhältnis von Signal zu Störung</strong>. Bei gleicher Störung liest man das
-Ergebnis doppelt so genau ab. Deshalb versorgt man Sensorbrücken so hoch, wie es geht.</p>
-<p><strong>Nachteile, zwei davon handfest:</strong></p>
-<ul style="margin:0.6rem 0 0.6rem 1.4rem">
-  <li>Der <strong>Gleichtakt steigt auf 5,0&nbsp;V</strong> und muss immer noch im zulässigen
-  Eingangsbereich des Verstärkers liegen. Bei unipolarer 5-V-Versorgung ist er damit
-  <em>außerhalb</em> (zulässig nur bis ca. 3,8&nbsp;V) &mdash; die Schaltung funktioniert
-  schlicht nicht mehr. Das ist nicht nur ein Datenblattdetail, sondern genau die Entscheidung
-  aus AB&nbsp;10b.</li>
-  <li>Die <strong>Verlustleistung und damit die Eigenerwärmung</strong> der Brücke
-  vervierfacht sich. Hier, mit 10&nbsp;mW auf vier Bauteilen, ist das harmlos. Bei echten
-  Sensorbrücken ist es ein ernstes Problem: Der Sensor <strong>heizt sich selbst</strong>, und
-  ein Temperatursensor, der seine eigene Temperatur erhöht, misst falsch. Beim
-  Dehnungsmessstreifen verändert die Erwärmung den Widerstand genauso wie die Dehnung &mdash;
-  man kann beides am Ausgang nicht mehr unterscheiden.</li>
-</ul>
-<div class="warn"><strong>Die allgemeine Form dieser Abwägung:</strong> Bei einer Sensorbrücke
-steht man immer zwischen „mehr Signal&ldquo; und „weniger Eigenerwärmung&ldquo;. Beide Wünsche
-ziehen an derselben Schraube, der Versorgungsspannung, aber in entgegengesetzte Richtung.
-Deshalb steht in Datenblättern von Wägezellen eine <em>empfohlene</em> Brückenspannung
-&mdash; nicht die höchstzulässige.</div>
+<span class="cm">// mit 10 k&Omega; Last dazwischen</span>
+U_D,belastet = U_D,leer &middot; 10 k&Omega; / (10 k&Omega; + 10,1 k&Omega;) &asymp; <strong>0,50 &middot; U_D,leer</strong></div>
+<div class="info">
+<p>Die Messung zeigt: U<sub>D</sub> <strong>halbiert sich</strong> (z.&nbsp;B. von 40&nbsp;mV auf
+etwa 20&nbsp;mV). Die Brücke ist keine ideale Spannungsquelle &mdash; sie hat zwischen A und B
+rund 10&nbsp;k&Omega; Innenwiderstand. Zieht man Strom aus ihr, bricht die Spannung ein, und zwar
+genau nach der Spannungsteilerregel aus Innenwiderstand und Last.</p>
+<p><strong>Forderung an den Verstärker:</strong> Sein Eingangswiderstand muss
+<strong>sehr viel größer</strong> als diese 10&nbsp;k&Omega; sein, sonst misst man nicht das
+Sensorsignal, sondern eine durch die eigene Messung verfälschte Version davon. Der AD620 hat
+etwa 10&nbsp;G&Omega; &mdash; das ist eine Million mal mehr als nötig, der Fehler liegt damit
+unter jeder Nachweisgrenze. Dasselbe gilt für euer Multimeter (typisch 10&nbsp;M&Omega;): es
+belastet die Brücke um den Faktor 1000 weniger als der eingesteckte Widerstand, deshalb durfte
+man vorher überhaupt direkt zwischen A und B messen.</p>
+</div>
 
 <div class="nav">
   <a href="AB10a_Wheatstone_Signalquelle.pdf">📄 Arbeitsblatt (PDF)</a>
