@@ -88,8 +88,9 @@ Datenblatt AD620 (Ausdruck) & $\square$ & Steckbrücken / Kabel & $\square$ \\
 In AB\,10a habt ihr die Quelle gebaut: Die Brücke liefert eine \textbf{Differenzspannung} $U_D$
 von wenigen Millivolt, die auf einem konstanten Sockel von \SI{2{,}5}{V} sitzt. Jetzt kommt der
 Verstärker dazu. Am Ausgang kann er nur Spannungen erzeugen, die seine \textbf{Versorgung} ihm
-erlaubt. Zur Wahl stehen \textbf{bipolar} (\SI{+5}{V} \emph{und} \SI{-5}{V} gegen Masse) und
-\textbf{unipolar} (nur \SI{5}{V} gegen Masse). Der Pin \texttt{REF} legt dabei fest, worauf sich
+erlaubt. Zur Wahl stehen \textbf{bipolar} (\SI{+10}{V} \emph{und} \SI{-10}{V} gegen Masse, am
+bipolaren Ausgang eingestellt) und \textbf{unipolar} (nur die \SI{5}{V} der
+Festspannungsquelle gegen Masse). Der Pin \texttt{REF} legt dabei fest, worauf sich
 der Ausgang bezieht: $U_\text{out}=G\cdot U_D+U_\text{REF}$.
 
 \subsection*{Teil 1 -- Das Datenblatt befragen}
@@ -104,7 +105,7 @@ $R_G$ für $G=50$, nehmt den passenden Wert aus der Kiste und gebt an, welches $
 wirklich ergibt.
 
 \item Der \emph{Output Swing} ist \textbf{relativ} zu den Versorgungsschienen angegeben
-(z.\,B. $-V_S+\SI{1{,}1}{V}$). Rechnet die Grenzen in \textbf{absolute} Spannungen gegen Masse
+(z.\,B. $-V_S+\SI{1{,}2}{V}$). Rechnet die Grenzen in \textbf{absolute} Spannungen gegen Masse
 um. Prüft in der letzten Zeile, ob der Sockel von \SI{2{,}5}{V} aus AB\,10a jeweils im
 zulässigen Eingangsbereich liegt:
 
@@ -113,7 +114,7 @@ zulässigen Eingangsbereich liegt:
 \renewcommand{\arraystretch}{1.8}%
 \begin{tabular}{|>{\raggedright\arraybackslash}m{5.0cm}|m{3.4cm}|m{3.4cm}|}
 \hline
- & \multicolumn{1}{c|}{\textbf{bipolar} $\pm\SI{5}{V}$} & \multicolumn{1}{c|}{\textbf{unipolar} \SI{5}{V}} \\
+ & \multicolumn{1}{c|}{\textbf{bipolar} $\pm\SI{10}{V}$} & \multicolumn{1}{c|}{\textbf{unipolar} \SI{5}{V}} \\
 \hline
 $U_\text{out}$ von \ldots bis \ldots & & \\
 \hline
@@ -172,7 +173,7 @@ Multimeter misst $U_D$ (\si{mV}-Bereich), das andere $U_\text{out}$.
 \par}
 \vspace{2pt}
 
-\textbf{Hinweis zur Versorgung:} Der bipolare Ausgang des Netzteils liefert $\pm\SI{5}{V}$ für
+\textbf{Hinweis zur Versorgung:} Der bipolare Ausgang des Netzteils liefert $\pm\SI{10}{V}$ für
 den AD620, die \SI{5}{V}-Festspannungsquelle versorgt die Brücke. \textbf{Die Nullpotenziale
 beider Quellen müssen verbunden sein}, sonst messt ihr einen Offset. Vorsicht: die
 \SI{0}{V}-Buchse der Festspannungsquelle ist \emph{blau und mit „$-$“ markiert} -- sie gehört an
@@ -185,7 +186,7 @@ ungefähr gleich $U_D$ sein. Stimmt das, arbeitet der Verstärker -- erst danach
 $R_G=\SI{1}{k\ohm}$ einsetzen.
 
 \begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=2pt, resume]
-\item \textbf{Bipolar $\pm\SI{5}{V}$, \texttt{REF} an Masse.} Gleicht die Brücke ab ($U_D=0$),
+\item \textbf{Bipolar $\pm\SI{10}{V}$, \texttt{REF} an Masse.} Gleicht die Brücke ab ($U_D=0$),
 nehmt die Zeilen $U_D$ und \texttt{bipolar} auf (je eine Stellung links und rechts sowie beide Anschläge),
 zeichnet $U_\text{out}$ über $U_D$ und vergleicht die \textbf{Steigung} mit eurem $G$.
 
@@ -209,8 +210,8 @@ $U_\text{out}$ unipolar, \texttt{REF}$=\SI{2{,}5}{V}$ & & & & & \\
 \par}
 \vspace{2pt}
 
-\item \textbf{Umbau auf unipolar:} $V_-$ kommt an \textbf{Masse}, versorgt wird nur mit
-\SI{5}{V}, \texttt{REF} bleibt an Masse. Nehmt dieselbe Reihe auf. Welcher Teil der Kennlinie
+\item \textbf{Umbau auf unipolar:} $V_-$ kommt an \textbf{Masse}, $V_+$ an dieselben
+\SI{5}{V} wie die Brücke, \texttt{REF} bleibt an Masse. Nehmt dieselbe Reihe auf. Welcher Teil der Kennlinie
 ist verschwunden? Erklärt es mit euren Grenzen aus Aufgabe 2.
 
 \item Legt \texttt{REF} auf \SI{+2{,}5}{V} (Teiler aus zwei \SI{1}{k\ohm}-Widerständen zwischen

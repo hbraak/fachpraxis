@@ -98,25 +98,30 @@ erklärt, warum eure Steigung leicht über 50 liegen <em>muss</em>.</div>
 
 <h3>Aufgabe 2: Output Swing und Eingangsbereich in absolute Spannungen</h3>
 <p>Das Datenblatt gibt die Grenzen <strong>relativ zu den Schienen</strong> an, mit einem
-Abstand von etwa 1,1&hellip;1,2&nbsp;V: &bdquo;obere Grenze = +V<sub>S</sub> &minus;
-1,2&nbsp;V&ldquo;, &bdquo;untere Grenze = &minus;V<sub>S</sub> + 1,1&nbsp;V&ldquo;.</p>
+Abstand von etwa 1,1&hellip;1,4&nbsp;V. Entscheidend ist, <strong>welche Zeile</strong> gilt:
+bipolar &plusmn;10&nbsp;V fällt in V<sub>S</sub> = &plusmn;5&hellip;&plusmn;18&nbsp;V
+(&minus;V<sub>S</sub>&nbsp;+&nbsp;1,2&nbsp;V &hellip; +V<sub>S</sub>&nbsp;&minus;&nbsp;1,4&nbsp;V),
+unipolar 5&nbsp;V entspricht V<sub>S</sub> = &plusmn;2,5&nbsp;V und fällt in die erste Zeile
+(&minus;V<sub>S</sub>&nbsp;+&nbsp;1,1&nbsp;V &hellip; +V<sub>S</sub>&nbsp;&minus;&nbsp;1,2&nbsp;V).
+Wer hier die falsche Zeile nimmt, rechnet sauber am Problem vorbei.</p>
 <table>
-<tr><th></th><th>bipolar &plusmn;5 V</th><th>unipolar 5 V</th></tr>
-<tr><td>U<sub>out</sub> von &hellip; bis &hellip;</td><td>&minus;3,9 V &hellip; +3,8 V</td><td>+1,2 V &hellip; +3,8 V</td></tr>
-<tr><td>nutzbare Spanne</td><td><strong>ca. 7,7 V</strong></td><td><strong>nur ca. 2,6 V</strong></td></tr>
-<tr><td>Eingangsbereich, 2,5 V erlaubt?</td><td>&minus;3,8&hellip;+3,8 V &rarr; <strong>ja</strong></td><td>+1,2&hellip;+3,8 V &rarr; <strong>ja</strong>, genau in der Mitte</td></tr>
+<tr><th></th><th>bipolar &plusmn;10 V</th><th>unipolar 5 V</th></tr>
+<tr><td>U<sub>out</sub> von &hellip; bis &hellip;</td><td>&minus;8,8 V &hellip; +8,6 V</td><td>+1,1 V &hellip; +3,8 V</td></tr>
+<tr><td>nutzbare Spanne</td><td><strong>ca. 17,4 V</strong></td><td><strong>nur ca. 2,7 V</strong></td></tr>
+<tr><td>Eingangsbereich, 2,5 V erlaubt?</td><td>&minus;8,1&hellip;+8,6 V &rarr; <strong>ja</strong>, mit großem Abstand</td><td>+1,9&hellip;+3,8 V &rarr; <strong>ja</strong>, aber nur 0,6 V Luft nach unten</td></tr>
 </table>
 <div class="warn"><strong>Der wichtigste Satz dieses Blattes steht in der rechten Spalte:</strong>
-Unipolar kann der Ausgang <strong>nichts unterhalb von etwa 1,2&nbsp;V</strong> erzeugen. Die
-5-V-Versorgung liefert nicht 5&nbsp;V nutzbaren Ausgang, sondern nur 2,6&nbsp;V &mdash; also
-<strong>ein Drittel dessen, was bipolar möglich ist</strong>, obwohl die Spannung zwischen den
-Schienen nur halbiert wurde. Die 1,1&hellip;1,2&nbsp;V Abstand fallen an <em>jeder</em> Schiene
-an und kosten umso relativ mehr, je kleiner die Versorgung ist.</div>
+Unipolar kann der Ausgang <strong>nichts unterhalb von etwa 1,1&nbsp;V</strong> erzeugen. Die
+5-V-Versorgung liefert nicht 5&nbsp;V nutzbaren Ausgang, sondern nur 2,7&nbsp;V. Der feste
+Abstand von gut einem Volt fällt an <em>jeder</em> Schiene an &mdash; bei &plusmn;10&nbsp;V
+kostet er rund 13&nbsp;% des Hubs, bei 5&nbsp;V unipolar fast die Hälfte. <strong>Je kleiner die
+Versorgung, desto teurer wird dieser Abstand.</strong></div>
 <p>Woher der Abstand kommt: Die Ausgangsstufe besteht aus Transistoren, die selbst eine
 Restspannung brauchen, um Strom zu führen. Der AD620 ist <em>kein</em> Rail-to-Rail-Verstärker
 &mdash; das ist keine Macke, sondern eine Eigenschaft seiner Schaltungstopologie.</p>
 <div class="info"><strong>Warum die dritte Zeile Pflicht ist:</strong> Der Sockel von 2,5&nbsp;V
-liegt in beiden Varianten bequem im erlaubten Eingangsfenster. Das Problem dieses Blattes liegt
+liegt in beiden Varianten im erlaubten Eingangsfenster &mdash; unipolar allerdings nur knapp
+(das Fenster beginnt erst bei 1,9&nbsp;V). Das Problem dieses Blattes liegt
 also <strong>nicht am Eingang, sondern allein am Ausgang</strong>. Hätte die Brücke dagegen einen
 Sockel von 4,5&nbsp;V, wäre unipolar von vornherein aussichtslos &mdash; egal wie gut man
 <code>REF</code> wählt. Beide Enden immer getrennt prüfen.</div>
@@ -124,13 +129,13 @@ Sockel von 4,5&nbsp;V, wäre unipolar von vornherein aussichtslos &mdash; egal w
 <h2>Teil 2 &mdash; Messen</h2>
 
 <div class="warn"><strong>Vor dem Einstecken des AD620:</strong> Der bipolare Ausgang des
-Netzteils liefert &plusmn;5&nbsp;V für den Verstärker, die 5-V-Festspannungsquelle versorgt die
+Netzteils liefert &plusmn;10&nbsp;V für den Verstärker, die 5-V-Festspannungsquelle versorgt die
 Brücke. Beide Quellen müssen ihr <strong>Nullpotenzial gemeinsam</strong> haben &mdash; sonst
 liegt zwischen Brücke und Verstärker eine undefinierte Differenz und ihr messt einen Offset, der
 nichts mit dem AD620 zu tun hat. <strong>Stolperstelle am Gerät:</strong> die 0-V-Buchse der
 Festspannungsquelle ist <em>blau und mit „&minus;“ beschriftet</em>. Sie gehört an die
 <em>schwarze</em> 0-V-Buchse des bipolaren Ausgangs &mdash; <strong>nicht</strong> an dessen
-negativen Pol. Gegen den gemeinsamen Nullpunkt müssen +5,0&nbsp;V, &minus;5,0&nbsp;V und die
+negativen Pol. Gegen den gemeinsamen Nullpunkt müssen +10&nbsp;V, &minus;10&nbsp;V und die
 +5&nbsp;V der Brücke messbar sein, <em>bevor</em> der Baustein im Brett sitzt.</div>
 
 <div class="info"><strong>Funktionstest mit G = 1.</strong> Lasst R<sub>G</sub> zunächst ganz
@@ -147,28 +152,29 @@ stammt.</div>
 <tr><th></th><th>Anschl. links</th><th>links</th><th>abgegl.</th><th>rechts</th><th>Anschl. rechts</th></tr>
 <tr><td>U<sub>D</sub> in mV</td><td>&minus;57</td><td>&minus;30</td><td>0</td><td>+30</td><td>+57</td></tr>
 <tr><td>U<sub>out</sub> bipolar, <code>REF</code>=0</td><td>&minus;2,87 V</td><td>&minus;1,51 V</td><td>0,00 V</td><td>+1,51 V</td><td>+2,87 V</td></tr>
-<tr><td>U<sub>out</sub> unipolar, <code>REF</code>=0</td><td>+1,2 V*</td><td>+1,2 V*</td><td>+1,2 V*</td><td>+1,51 V</td><td>+2,87 V</td></tr>
-<tr><td>U<sub>out</sub> unipolar, <code>REF</code>=2,5 V</td><td>+1,2 V*</td><td>+1,2 V*</td><td>+2,50 V</td><td>+3,8 V*</td><td>+3,8 V*</td></tr>
+<tr><td>U<sub>out</sub> unipolar, <code>REF</code>=0</td><td>+1,1 V*</td><td>+1,1 V*</td><td>+1,1 V*</td><td>+1,51 V</td><td>+2,87 V</td></tr>
+<tr><td>U<sub>out</sub> unipolar, <code>REF</code>=2,5 V</td><td>+1,1 V*</td><td>+1,1 V*</td><td>+2,50 V</td><td>+3,8 V*</td><td>+3,8 V*</td></tr>
 </table>
 <p style="font-size:0.9rem;color:#777">* geklemmt &mdash; der Ausgang hängt an seiner Grenze und
 folgt dem Signal nicht mehr.</p>
 <div class="warn">Wer die beiden Zwischenstellungen bei &plusmn;30&nbsp;mV wählt, bekommt in der
 untersten Zeile <strong>nur noch die abgeglichene Spalte frei</strong>: 2,5&nbsp;V &plusmn;
-1,51&nbsp;V liegt schon außerhalb von 1,2&hellip;3,8&nbsp;V. Das ist <em>kein Messfehler</em>,
+1,51&nbsp;V liegt schon außerhalb von 1,1&hellip;3,8&nbsp;V. Das ist <em>kein Messfehler</em>,
 sondern genau das Ergebnis von Aufgabe&nbsp;6. Wer die Zeile sauber bis in die Steigung hinein
 aufnehmen will, nimmt in dieser Betriebsart Zwischenstellungen von etwa
 &plusmn;15&nbsp;mV.</div>
 
-<h3>Aufgabe 3: Bipolar &plusmn;5 V, <code>REF</code> an Masse</h3>
+<h3>Aufgabe 3: Bipolar &plusmn;10 V, <code>REF</code> an Masse</h3>
 <div class="code-block">U_out = G &middot; U_D + U_REF
 
 abgeglichen (U_D = 0, U_REF = 0):   U_out = <strong>0,00 V</strong>
 Steigung aus dem Diagramm:          &Delta;U_out / &Delta;U_D &asymp; 2,87 V / 57 mV &asymp; <strong>50</strong></div>
 <div class="info">
 <p>Die Ruhelage liegt bei <strong>0&nbsp;V</strong> und das ist hier <em>erlaubt</em>, weil der
-bipolare Ausgangsbereich (&minus;3,9&hellip;+3,8&nbsp;V) die Null einschließt. Das Signal kann
+bipolare Ausgangsbereich (&minus;8,8&hellip;+8,6&nbsp;V) die Null einschließt. Das Signal kann
 sich nach <strong>beiden</strong> Seiten bewegen, der volle Brückenhub von &plusmn;57,4&nbsp;mV
-wird zu &plusmn;2,89&nbsp;V &mdash; mit fast 1&nbsp;V Luft bis zur Grenze.</p>
+wird zu &plusmn;2,89&nbsp;V &mdash; und bleibt damit <em>weit</em> innerhalb der Grenzen. Bei
+dieser Versorgung ist der Ausgang schlicht kein Thema.</p>
 <p>Die gemessene Steigung sollte zwischen etwa 48 und 52 liegen und damit euer
 <strong>G = 50,4</strong> bestätigen. Liegt sie deutlich darunter, prüft: zu kleiner
 Messbereich am Multimeter, R<sub>G</sub> nicht richtig gesteckt (Pin 1/8), oder der Ausgang
@@ -179,15 +185,15 @@ klemmt an einem Ende schon.</p>
 
 <h3>Aufgabe 4: Umbau auf unipolar, <code>REF</code> weiter an Masse</h3>
 <div class="code-block">Soll:  U_out(U_D=0) = G &middot; 0 + 0 V = 0 V
-Kann:  der Ausgang beginnt erst bei +1,2 V   &rarr; <strong>Ruhelage liegt außerhalb</strong></div>
+Kann:  der Ausgang beginnt erst bei +1,1 V   &rarr; <strong>Ruhelage liegt außerhalb</strong></div>
 <div class="info">
 <p>Verschwunden ist die <strong>ganze negative Hälfte der Kennlinie</strong>. Der Ausgang
-klemmt bei etwa +1,2&nbsp;V fest und rührt sich nicht, solange U<sub>D</sub> negativ oder null
-ist; erst bei positivem U<sub>D</sub> von mehr als etwa 24&nbsp;mV löst er sich und folgt wieder
+klemmt bei etwa +1,1&nbsp;V fest und rührt sich nicht, solange U<sub>D</sub> negativ oder null
+ist; erst bei positivem U<sub>D</sub> von mehr als etwa 22&nbsp;mV löst er sich und folgt wieder
 der Geraden.</p>
-<div class="code-block">Loslösepunkt:  U_D &gt; 1,2 V / 50,4 &asymp; <strong>24 mV</strong></div>
+<div class="code-block">Loslösepunkt:  U_D &gt; 1,1 V / 50,4 &asymp; <strong>22 mV</strong></div>
 <p>Erklärung mit den Grenzen aus Aufgabe 2: Eine negative Ausgangsspannung bräuchte eine
-negative Schiene &mdash; die gibt es unipolar nicht. Und selbst 0&nbsp;V bis 1,2&nbsp;V liegen
+negative Schiene &mdash; die gibt es unipolar nicht. Und selbst 0&nbsp;V bis 1,1&nbsp;V liegen
 noch unter der unteren Ausgangsgrenze. <strong>Der Verstärker ist in Ordnung, die Versorgung
 lässt das Signal nicht zu.</strong></p>
 </div>
@@ -213,7 +219,7 @@ als Puffer) &mdash; dann belastet eine Laständerung am Ausgang die Referenz nic
 <h3>Aufgabe 6: Nutzbarer Ausgangsbereich und der Signalhub, der hineinpasst</h3>
 <div class="code-block"><span class="cm">// unipolar mit REF = 2,5 V</span>
 nutzbar nach oben:  3,8 V &minus; 2,5 V = 1,3 V
-nutzbar nach unten: 2,5 V &minus; 1,2 V = 1,3 V
+nutzbar nach unten: 2,5 V &minus; 1,1 V = 1,4 V
 
 &plusmn;U_D,max = 1,3 V / 50,4 = <strong>&plusmn;25,8 mV</strong>
 
