@@ -35,7 +35,7 @@
 \setlength{\belowdisplayshortskip}{3pt}
 \setlength{\parskip}{0.12em}
 \renewcommand{\arraystretch}{1.3}
-\linespread{0.95}
+\linespread{0.93}
 
 \begin{document}
 
@@ -74,7 +74,7 @@
 \toprule
 \textbf{Bauteil} & \textbf{vorh.} & \textbf{Bauteil} & \textbf{vorh.} \\
 \midrule
-AD620 (DIP-8) & $\square$ & 2 Netzgeräte \SI{0}{V}--\SI{12}{V} \textbf{DC} & $\square$ \\
+AD620 (DIP-8) & $\square$ & Netzteil: bipolarer Ausgang + \SI{5}{V} fest & $\square$ \\
 Brücke aus AB\,10a, aufgebaut & $\square$ & 2 Digitalmultimeter & $\square$ \\
 Steckbrett (zweites Brett) & $\square$ & Widerstände: 3$\times$\SI{1}{k\ohm} & $\square$ \\
 Datenblatt AD620 (Ausdruck) & $\square$ & Steckbrücken / Kabel & $\square$ \\
@@ -172,9 +172,17 @@ Multimeter misst $U_D$ (\si{mV}-Bereich), das andere $U_\text{out}$.
 \par}
 \vspace{2pt}
 
-\textbf{Hinweis zur bipolaren Schiene:} Zwei Netzgeräte liefern $\pm\SI{5}{V}$, wenn man sie
-\emph{in Reihe} schaltet und den \textbf{Verbindungspunkt} als gemeinsame Masse benutzt. Prüft
-die Spannungen \textbf{mit dem Multimeter, bevor} der AD620 eingesteckt wird.
+\textbf{Hinweis zur Versorgung:} Der bipolare Ausgang des Netzteils liefert $\pm\SI{5}{V}$ für
+den AD620, die \SI{5}{V}-Festspannungsquelle versorgt die Brücke. \textbf{Die Nullpotenziale
+beider Quellen müssen verbunden sein}, sonst messt ihr einen Offset. Vorsicht: die
+\SI{0}{V}-Buchse der Festspannungsquelle ist \emph{blau und mit „$-$“ markiert} -- sie gehört an
+die \emph{schwarze} \SI{0}{V}-Buchse des bipolaren Ausgangs, \textbf{nicht} an dessen negativen
+Pol. Prüft alle Spannungen \textbf{mit dem Multimeter, bevor} der AD620 eingesteckt wird.
+
+\vspace{3pt}
+\textbf{Funktionstest:} Lasst $R_G$ zunächst \emph{weg} ($G=1$). Dann muss $U_\text{out}$
+ungefähr gleich $U_D$ sein. Stimmt das, arbeitet der Verstärker -- erst danach
+$R_G=\SI{1}{k\ohm}$ einsetzen.
 
 \begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=2pt, resume]
 \item \textbf{Bipolar $\pm\SI{5}{V}$, \texttt{REF} an Masse.} Gleicht die Brücke ab ($U_D=0$),
@@ -209,9 +217,9 @@ ist verschwunden? Erklärt es mit euren Grenzen aus Aufgabe 2.
 \SI{5}{V} und Masse) und messt die Reihe erneut. Was hat sich gegenüber Aufgabe 4 geändert --
 und was bestätigt das über die Rolle von \texttt{REF}?
 
-\item Bestimmt aus der letzten Zeile den nutzbaren Ausgangsbereich und rechnet aus, welchen
-Signalhub $\pm U_{D,\text{max}}$ ihr bei eurem $G$ damit noch verstärken könnt. Vergleicht mit
-dem größtmöglichen $U_D$ eurer Brücke: Passt beides zusammen?
+\item Bestimmt aus der letzten Zeile den nutzbaren Ausgangsbereich und daraus den Signalhub
+$\pm U_{D,\text{max}}$, den ihr bei eurem $G$ noch verstärken könnt. Passt er zum größtmöglichen
+$U_D$ eurer Brücke?
 \end{enumerate}
 
 \subsection*{Teil 3 -- Die Entscheidung}
@@ -226,14 +234,10 @@ Zahlen aus eurer Tabelle.
 \subsection*{Zusatzaufgabe}
 
 \begin{enumerate}[leftmargin=2em, itemsep=2pt, topsep=2pt, resume]
-\item Setzt ein $R_G$ ein, das $G\approx1000$ ergibt, und verbindet \textbf{beide} Eingänge mit
-Punkt A, sodass $U_D=0$ ist. Messt $U_\text{out}$. Sucht im Datenblatt $V_{OSI}$ und $V_{OSO}$
-und vergleicht eure Messung mit
-{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-\[
-U_\text{out}-U_\text{REF}=G\cdot\left(V_{OSI}+\frac{V_{OSO}}{G}\right).
-\]}
-Warum ist das \emph{größte} $G$ nicht das \emph{beste} $G$?
+\item Setzt ein $R_G$ für $G\approx1000$ ein und legt \textbf{beide} Eingänge an Punkt A
+($U_D=0$). Messt $U_\text{out}$ und vergleicht mit
+$U_\text{out}-U_\text{REF}=G\cdot(V_{OSI}+V_{OSO}/G)$; $V_{OSI}$ und $V_{OSO}$ stehen im
+Datenblatt. Warum ist das \emph{größte} $G$ nicht das \emph{beste} $G$?
 \end{enumerate}
 
 \end{document}

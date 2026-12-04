@@ -123,12 +123,24 @@ Sockel von 4,5&nbsp;V, wäre unipolar von vornherein aussichtslos &mdash; egal w
 
 <h2>Teil 2 &mdash; Messen</h2>
 
-<div class="warn"><strong>Vor dem Einstecken des AD620:</strong> Bei der bipolaren Variante
-hängen zwei Netzgeräte in Reihe; der <strong>Verbindungspunkt</strong> (Minus des oberen Geräts
-an Plus des unteren) ist die gemeinsame Masse. Gegen diesen Punkt müssen +5,0&nbsp;V und
-&minus;5,0&nbsp;V messbar sein, <em>bevor</em> der Baustein im Brett sitzt. Und: Brücke und
-Verstärker brauchen <strong>dieselbe Masse</strong> &mdash; ohne gemeinsamen Massedraht ist die
-Gleichtaktspannung undefiniert und der Ausgang läuft wild.</div>
+<div class="warn"><strong>Vor dem Einstecken des AD620:</strong> Der bipolare Ausgang des
+Netzteils liefert &plusmn;5&nbsp;V für den Verstärker, die 5-V-Festspannungsquelle versorgt die
+Brücke. Beide Quellen müssen ihr <strong>Nullpotenzial gemeinsam</strong> haben &mdash; sonst
+liegt zwischen Brücke und Verstärker eine undefinierte Differenz und ihr messt einen Offset, der
+nichts mit dem AD620 zu tun hat. <strong>Stolperstelle am Gerät:</strong> die 0-V-Buchse der
+Festspannungsquelle ist <em>blau und mit „&minus;“ beschriftet</em>. Sie gehört an die
+<em>schwarze</em> 0-V-Buchse des bipolaren Ausgangs &mdash; <strong>nicht</strong> an dessen
+negativen Pol. Gegen den gemeinsamen Nullpunkt müssen +5,0&nbsp;V, &minus;5,0&nbsp;V und die
++5&nbsp;V der Brücke messbar sein, <em>bevor</em> der Baustein im Brett sitzt.</div>
+
+<div class="info"><strong>Funktionstest mit G = 1.</strong> Lasst R<sub>G</sub> zunächst ganz
+weg: ohne äußeren Widerstand ist G = 1, der AD620 gibt also schlicht U<sub>out</sub> =
+U<sub>D</sub> aus (plus U<sub>REF</sub>). Das ist der sauberste Nachweis, dass der Baustein
+richtig steckt und versorgt ist &mdash; stimmen Ausgang und Differenzspannung auf wenige
+Millivolt überein, ist die Schaltung in Ordnung, und jeder spätere Fehler liegt an R<sub>G</sub>,
+<code>REF</code> oder der Versorgung. Verstärkt man sofort mit G = 50, sieht man einem falschen
+Ausgangswert nicht an, ob er von einem Verdrahtungsfehler oder von einem echten Offset
+stammt.</div>
 
 <p>Richtwerte einer gelungenen Messreihe (G = 50,4; eure Zahlen streuen):</p>
 <table>
